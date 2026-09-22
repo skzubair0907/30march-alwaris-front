@@ -341,12 +341,16 @@ const en = {
     ourTeamSub: "Speak directly with the people who handle your shipments.",
     onRequest: "On request",
     contactToast: "Thank you! Opening your email to send the enquiry.",
+    supportTitle: "Sales & Customer Support",
+    supportText:
+      "For any Sales Support, Inquiry or Request for Quotation, kindly contact us directly by Phone Call or WhatsApp.",
+    supportNote:
+      "Our sales and operations team will be pleased to assist you with your shipping and logistics requirements.",
+    nvoccLabel: "NVOCC & Freight Forwarding",
     roles: {
       md: "Manager",
-      pricingHead: "Pricing Head",
       opHead: "Operation Head",
       pricingManager: "Pricing Manager",
-      salesManager: "Sales Manager",
     },
   },
   footer: {
@@ -681,12 +685,16 @@ const ar: Dict = {
     ourTeamSub: "تحدّث مباشرة مع من يتولّون شحناتك.",
     onRequest: "عند الطلب",
     contactToast: "شكرًا لك! يتم فتح بريدك الإلكتروني لإرسال الاستفسار.",
+    supportTitle: "المبيعات وخدمة العملاء",
+    supportText:
+      "لأي دعم مبيعات أو استفسار أو طلب عرض سعر، يُرجى التواصل معنا مباشرة عبر الاتصال الهاتفي أو واتساب.",
+    supportNote:
+      "سيسعد فريق المبيعات والعمليات لدينا بمساعدتك في متطلبات الشحن والخدمات اللوجستية.",
+    nvoccLabel: "NVOCC والشحن البحري",
     roles: {
       md: "مدير",
-      pricingHead: "رئيس التسعير",
       opHead: "رئيس العمليات",
       pricingManager: "مدير التسعير",
-      salesManager: "مدير المبيعات",
     },
   },
   footer: {
@@ -1023,12 +1031,16 @@ const fa: Dict = {
       "مستقیم با کسانی که محموله‌های شما را مدیریت می‌کنند صحبت کنید.",
     onRequest: "در صورت درخواست",
     contactToast: "سپاس! ایمیل شما برای ارسال استعلام باز می‌شود.",
+    supportTitle: "فروش و پشتیبانی مشتریان",
+    supportText:
+      "برای هرگونه پشتیبانی فروش، استعلام یا درخواست قیمت، لطفاً مستقیماً از طریق تماس تلفنی یا واتساپ با ما تماس بگیرید.",
+    supportNote:
+      "تیم فروش و عملیات ما با کمال میل به شما در نیازهای حمل‌ونقل و لجستیک کمک خواهد کرد.",
+    nvoccLabel: "NVOCC و حمل‌ونقل بار",
     roles: {
       md: "مدیر",
-      pricingHead: "سرپرست قیمت‌گذاری",
       opHead: "مدیر عملیات",
       pricingManager: "مدیر قیمت‌گذاری",
-      salesManager: "مدیر فروش",
     },
   },
   footer: {

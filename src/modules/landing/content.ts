@@ -174,25 +174,22 @@ export const LEADERSHIP: Contact[] = [
   { name: "Mohammed Ashraf Mohammed Nasir Sayyad", roleKey: "md" },
   { name: "Afrin Rashid Shaikh", roleKey: "md" },
   {
-    name: "Mohammed Farooque",
-    roleKey: "pricingHead",
-    mobile: "+971 505384931",
-    email: "ops1@alwarisshipping.com",
-  },
-  {
     name: "Rohit Kumar Tailor",
     roleKey: "opHead",
     mobile: "+971 566838366",
     email: "ops2@alwarisshipping.com",
   },
   { name: "Shabina Sayyed", roleKey: "pricingManager" },
-  {
-    name: "Arbaz Nawab Shaikh",
-    roleKey: "salesManager",
-    mobile: "+971 566032602",
-    email: "sales.dxb1@alwarisshipping.com",
-  },
 ];
+
+// Company-level contact numbers shown in the Sales & Customer Support card.
+export const SUPPORT_CONTACT = {
+  phone: "+971 50 687 3687",
+};
+
+export const NVOCC_CONTACT = {
+  phone: "+971 54 301 9747",
+};
 
 export type Office = {
   region: string;
@@ -242,6 +239,5 @@ export const OFFICE = {
   agentName: OFFICES[0].company,
   addressLines: OFFICES[0].addressLines,
   email: OFFICES[0].email ?? "ops1@alwarisshipping.com",
-  phone: OFFICES[0].phone ?? "+971 505384931",
   mapsQuery: OFFICES[0].mapsQuery,
 };

@@ -2,7 +2,13 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Mail, MapPin, Phone, Send, User2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LEADERSHIP, OFFICE, OFFICES } from "../content";
+import {
+  LEADERSHIP,
+  NVOCC_CONTACT,
+  OFFICE,
+  OFFICES,
+  SUPPORT_CONTACT,
+} from "../content";
 import { useT } from "../i18n/language";
 import { SectionHeader } from "./SectionHeader";
 
@@ -164,9 +170,44 @@ export function ContactSection() {
             </form>
           </div>
 
-          {/* Right: leadership */}
+          {/* Right: support + leadership */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground">
+            <div className="rounded-3xl border border-border bg-card p-7">
+              <h3 className="text-lg font-semibold text-foreground">
+                {t.contact.supportTitle}
+              </h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                {t.contact.supportText}
+              </p>
+
+              <div className="mt-4 space-y-2 text-sm" dir="ltr">
+                <a
+                  href={`tel:${SUPPORT_CONTACT.phone.replace(/\s/g, "")}`}
+                  className="flex items-center gap-2 font-semibold text-ocean-dark hover:text-foreground"
+                >
+                  <Phone className="size-4 shrink-0" />
+                  {SUPPORT_CONTACT.phone}
+                </a>
+                <a
+                  href={`tel:${NVOCC_CONTACT.phone.replace(/\s/g, "")}`}
+                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
+                >
+                  <Phone className="size-4 shrink-0 text-ocean-dark" />
+                  <span>
+                    {NVOCC_CONTACT.phone}
+                    <span className="ml-1.5 text-xs text-muted-foreground/80">
+                      — {t.contact.nvoccLabel}
+                    </span>
+                  </span>
+                </a>
+              </div>
+
+              <p className="mt-4 text-sm text-muted-foreground">
+                {t.contact.supportNote}
+              </p>
+            </div>
+
+            <h3 className="mt-6 text-lg font-semibold text-foreground">
               {t.contact.ourTeam}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
