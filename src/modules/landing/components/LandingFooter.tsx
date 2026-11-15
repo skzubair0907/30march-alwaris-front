@@ -91,6 +91,10 @@ export function LandingFooter() {
           <p>
             &copy; {YEAR} {BRAND.legalName}. {t.footer.rights}
           </p>
+          <p>
+            Designed &amp; developed by{" "}
+            <a href="https://portfolio.fiveminfotech.com/" target="_blank" rel="noopener" className="text-slate-400 transition-colors hover:text-ocean-light">FIVEM INFOTECH</a>
+          </p>
           <p className="font-urdu text-base text-slate-400">
             اخلاص &middot; دیانت &middot; خدمت
           </p>
