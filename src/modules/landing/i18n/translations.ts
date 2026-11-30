@@ -337,9 +337,6 @@ const en = {
     emailPh: "Email address",
     messagePh: "Tell us about your shipment or requirement...",
     sendBtn: "Send Enquiry",
-    ourTeam: "Our Team",
-    ourTeamSub: "Speak directly with the people who handle your shipments.",
-    onRequest: "On request",
     contactToast: "Thank you! Opening your email to send the enquiry.",
     supportTitle: "Sales & Customer Support",
     supportText:
@@ -347,10 +344,21 @@ const en = {
     supportNote:
       "Our sales and operations team will be pleased to assist you with your shipping and logistics requirements.",
     nvoccLabel: "NVOCC & Freight Forwarding",
-    roles: {
-      md: "Manager",
-      opHead: "Operation Head",
-      pricingManager: "Pricing Manager",
+    team: {
+      title: "Our Team",
+      taglineA: "Dedicated People.",
+      taglineB: "Stronger Together.",
+      p1: "At Al Waris Shipping Lines LLC, our team is our greatest strength. We are a professionally managed organization with a commitment to provide reliable, transparent and efficient shipping and logistics solutions.",
+      p2: "We value integrity, teamwork and customer satisfaction, and we work together to ensure your cargo reaches its destination safely, on time and with the highest level of service.",
+      commitmentTitle: "Our Commitment",
+      commitmentText: "Your cargo. Our priority.",
+      valuesTitle: "Our Values",
+      valuesItems: ["Integrity", "Reliability", "Excellence"],
+      servicesTitle: "Our Services",
+      servicesItems: ["Global Reach", "Local Support"],
+      visionTitle: "Our Vision",
+      visionText: "Connecting Markets, Creating Value.",
+      motto: "Together We Move the World",
     },
   },
   footer: {
@@ -681,9 +689,6 @@ const ar: Dict = {
     emailPh: "البريد الإلكتروني",
     messagePh: "أخبرنا عن شحنتك أو متطلّبك...",
     sendBtn: "إرسال الاستفسار",
-    ourTeam: "فريقنا",
-    ourTeamSub: "تحدّث مباشرة مع من يتولّون شحناتك.",
-    onRequest: "عند الطلب",
     contactToast: "شكرًا لك! يتم فتح بريدك الإلكتروني لإرسال الاستفسار.",
     supportTitle: "المبيعات وخدمة العملاء",
     supportText:
@@ -691,10 +696,21 @@ const ar: Dict = {
     supportNote:
       "سيسعد فريق المبيعات والعمليات لدينا بمساعدتك في متطلبات الشحن والخدمات اللوجستية.",
     nvoccLabel: "NVOCC والشحن البحري",
-    roles: {
-      md: "مدير",
-      opHead: "رئيس العمليات",
-      pricingManager: "مدير التسعير",
+    team: {
+      title: "فريقنا",
+      taglineA: "أشخاص متفانون.",
+      taglineB: "أقوى معًا.",
+      p1: "في شركة الوارث للخطوط الملاحية ذ.م.م، فريقنا هو أعظم نقاط قوتنا. نحن مؤسسة تُدار باحترافية وملتزمة بتقديم حلول شحن ولوجستيات موثوقة وشفافة وفعّالة.",
+      p2: "نحن نقدّر النزاهة والعمل الجماعي ورضا العملاء، ونعمل معًا لضمان وصول شحنتك إلى وجهتها بأمان وفي الوقت المحدد وبأعلى مستوى من الخدمة.",
+      commitmentTitle: "التزامنا",
+      commitmentText: "شحنتك. أولويتنا.",
+      valuesTitle: "قيمنا",
+      valuesItems: ["النزاهة", "الموثوقية", "التميّز"],
+      servicesTitle: "خدماتنا",
+      servicesItems: ["انتشار عالمي", "دعم محلي"],
+      visionTitle: "رؤيتنا",
+      visionText: "نربط الأسواق، ونصنع القيمة.",
+      motto: "معًا نحرّك العالم",
     },
   },
   footer: {
@@ -1026,10 +1042,6 @@ const fa: Dict = {
     emailPh: "نشانی ایمیل",
     messagePh: "درباره‌ی محموله یا نیاز خود به ما بگویید...",
     sendBtn: "ارسال استعلام",
-    ourTeam: "تیم ما",
-    ourTeamSub:
-      "مستقیم با کسانی که محموله‌های شما را مدیریت می‌کنند صحبت کنید.",
-    onRequest: "در صورت درخواست",
     contactToast: "سپاس! ایمیل شما برای ارسال استعلام باز می‌شود.",
     supportTitle: "فروش و پشتیبانی مشتریان",
     supportText:
@@ -1037,10 +1049,21 @@ const fa: Dict = {
     supportNote:
       "تیم فروش و عملیات ما با کمال میل به شما در نیازهای حمل‌ونقل و لجستیک کمک خواهد کرد.",
     nvoccLabel: "NVOCC و حمل‌ونقل بار",
-    roles: {
-      md: "مدیر",
-      opHead: "مدیر عملیات",
-      pricingManager: "مدیر قیمت‌گذاری",
+    team: {
+      title: "تیم ما",
+      taglineA: "افرادی متعهد.",
+      taglineB: "با هم قوی‌تر.",
+      p1: "در شرکت خطوط کشتیرانی الوارث، تیم ما بزرگ‌ترین سرمایه ماست. ما سازمانی با مدیریت حرفه‌ای هستیم که به ارائه راهکارهای حمل‌ونقل و لجستیک قابل‌اعتماد، شفاف و کارآمد متعهد است.",
+      p2: "ما برای صداقت، کار تیمی و رضایت مشتری ارزش قائلیم و با هم تلاش می‌کنیم تا محموله شما ایمن، به‌موقع و با بالاترین سطح خدمات به مقصد برسد.",
+      commitmentTitle: "تعهد ما",
+      commitmentText: "محموله شما، اولویت ما.",
+      valuesTitle: "ارزش‌های ما",
+      valuesItems: ["صداقت", "اعتمادپذیری", "تعالی"],
+      servicesTitle: "خدمات ما",
+      servicesItems: ["پوشش جهانی", "پشتیبانی محلی"],
+      visionTitle: "چشم‌انداز ما",
+      visionText: "پیوند بازارها، خلق ارزش.",
+      motto: "با هم جهان را به حرکت درمی‌آوریم",
     },
   },
   footer: {

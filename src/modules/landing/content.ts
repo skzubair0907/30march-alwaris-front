@@ -163,25 +163,6 @@ export const QUOTES: Quote[] = [
   },
 ];
 
-export type Contact = {
-  name: string;
-  roleKey: keyof Dict["contact"]["roles"];
-  mobile?: string;
-  email?: string;
-};
-
-export const LEADERSHIP: Contact[] = [
-  { name: "Mohammed Ashraf Mohammed Nasir Sayyad", roleKey: "md" },
-  { name: "Afrin Rashid Shaikh", roleKey: "md" },
-  {
-    name: "Rohit Kumar Tailor",
-    roleKey: "opHead",
-    mobile: "+971 566838366",
-    email: "ops2@alwarisshipping.com",
-  },
-  { name: "Shabina Sayyed", roleKey: "pricingManager" },
-];
-
 // Company-level contact numbers shown in the Sales & Customer Support card.
 export const SUPPORT_CONTACT = {
   phone: "+971 50 687 3687",

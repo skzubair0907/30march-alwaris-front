@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Mail, MapPin, Phone, Send, User2 } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
-  LEADERSHIP,
   NVOCC_CONTACT,
   OFFICE,
   OFFICES,
@@ -11,6 +10,7 @@ import {
 } from "../content";
 import { useT } from "../i18n/language";
 import { SectionHeader } from "./SectionHeader";
+import { TeamCard } from "./TeamCard";
 
 export function ContactSection() {
   const t = useT();
@@ -170,7 +170,7 @@ export function ContactSection() {
             </form>
           </div>
 
-          {/* Right: support + leadership */}
+          {/* Right: support + team */}
           <div>
             <div className="rounded-3xl border border-border bg-card p-7">
               <h3 className="text-lg font-semibold text-foreground">
@@ -207,66 +207,7 @@ export function ContactSection() {
               </p>
             </div>
 
-            <h3 className="mt-6 text-lg font-semibold text-foreground">
-              {t.contact.ourTeam}
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t.contact.ourTeamSub}
-            </p>
-
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {LEADERSHIP.map((person) => (
-                <div
-                  key={person.name}
-                  className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-ocean/40"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-ocean-dark">
-                      <User2 className="size-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-ocean-dark">
-                        {t.contact.roles[person.roleKey]}
-                      </div>
-                      <div className="mt-0.5 font-medium leading-tight text-foreground">
-                        {person.name}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 space-y-2 text-sm" dir="ltr">
-                    {person.mobile ? (
-                      <a
-                        href={`tel:${person.mobile.replace(/\s/g, "")}`}
-                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
-                      >
-                        <Phone className="size-4 text-ocean-dark" />
-                        {person.mobile}
-                      </a>
-                    ) : (
-                      <span className="flex items-center gap-2 text-muted-foreground/60">
-                        <Phone className="size-4" />
-                        {t.contact.onRequest}
-                      </span>
-                    )}
-                    {person.email ? (
-                      <a
-                        href={`mailto:${person.email}`}
-                        className="flex items-center gap-2 break-all text-muted-foreground hover:text-foreground"
-                      >
-                        <Mail className="size-4 text-ocean-dark" />
-                        {person.email}
-                      </a>
-                    ) : (
-                      <span className="flex items-center gap-2 text-muted-foreground/60">
-                        <Mail className="size-4" />
-                        {t.contact.onRequest}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <TeamCard />
           </div>
         </div>
       </div>
