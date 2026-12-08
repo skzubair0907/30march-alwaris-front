@@ -17,7 +17,7 @@ import type { Customer } from "@/modules/masters/customer/types";
 
 const ALL_CUSTOMER_TYPES = "__all__";
 
-export function CustomerListPage() {
+export function CustomerListPage({ title = "Customer Details" }: { title?: string }) {
   const [selectedCustomerType, setSelectedCustomerType] = useState("");
 
   const customerTypeQuery = {
@@ -46,9 +46,9 @@ export function CustomerListPage() {
         sortDir: "desc";
       }
     >
-      title="Customer Details"
-      subtitle="Manage customer master records."
-      newButtonText="New Customer"
+      title={title}
+      subtitle={`Manage ${title.toLowerCase()} records.`}
+      newButtonText={`New ${title.replace(/ Master| Details/g, "")}`}
       minTableWidth="min-w-[2000px]"
       emptyText="No customers found."
       deleteConfirmText="Delete this customer?"

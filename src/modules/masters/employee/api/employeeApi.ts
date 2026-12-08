@@ -7,8 +7,8 @@ import type {
 
 type EmployeeCreatePayload = Omit<
   Employee,
-  "id" | "employeeId" | "createdAt" | "updatedAt"
->;
+  "id" | "employeeId" | "hasLogin" | "createdAt" | "updatedAt"
+> & { password?: string };
 
 const employeeApi = createResourceApi<
   Employee,

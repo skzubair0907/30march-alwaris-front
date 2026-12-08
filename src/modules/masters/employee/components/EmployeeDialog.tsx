@@ -50,6 +50,7 @@ export function EmployeeDialog({
 
   const defaultValues = useMemo<FormValues>(
     () => ({
+      password: "",
       isActive: true,
       isApproved: false,
       employeeName: "",
@@ -69,6 +70,7 @@ export function EmployeeDialog({
     () =>
       mode === "edit" && employee
         ? {
+            password: "",
             isActive: employee.isActive,
             isApproved: employee.isApproved,
             employeeName: employee.employeeName,
@@ -94,21 +96,26 @@ export function EmployeeDialog({
 
   const isActive = useWatch({ control: form.control, name: "isActive" });
   const isApproved = useWatch({ control: form.control, name: "isApproved" });
+  const password = useWatch({ control: form.control, name: "password" });
   const department = useWatch({ control: form.control, name: "department" });
 
   async function onSubmit(values: FormValues) {
+    const payload = { ...values, password: values.password || undefined };
     if (mode === "create") {
-      await createMutation.mutateAsync(values);
+      await createMutation.mutateAsync(payload);
     } else {
       if (!employee?.id) return;
-      await updateMutation.mutateAsync({ id: employee.id, payload: values });
+      await updateMutation.mutateAsync({ id: employee.id, payload });
     }
   }
 
   return (
     <ResourceDialog<Employee, FormValues, never>
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) form.reset(defaultValues);
+        onOpenChange(nextOpen);
+      }}
       mode={mode}
       value={employee}
       onSuccess={onSuccess}
@@ -116,10 +123,14 @@ export function EmployeeDialog({
       editTitle="Edit Employee"
       dialogContentClassName="max-w-2xl w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto"
       customSubmit={async () => {
-        await form.handleSubmit(onSubmit)();
+        await form.handleSubmit(onSubmit, () => {
+          throw new Error("Please check the employee details.");
+        })();
       }}
       customIsPending={isPending}
-      customDisableSubmit={isPending || !form.formState.isValid}
+      customDisableSubmit={
+        isPending || !form.formState.isValid || (mode === "create" && !password)
+      }
       submitLabelCreate="Create Employee"
       submitLabelEdit="Save Changes"
       renderBody={() => (
@@ -189,6 +200,38 @@ export function EmployeeDialog({
               (field) => field.name !== "employeeName",
             )}
           />
+
+          <div className="md:col-span-12">
+            <label
+              htmlFor="employee-password"
+              className="text-xs font-medium text-foreground"
+            >
+              {mode === "create"
+                ? "Login password"
+                : employee?.hasLogin
+                  ? "New login password (optional)"
+                  : "Set password to enable login"}
+            </label>
+            <Input
+              id="employee-password"
+              type="password"
+              autoComplete="new-password"
+              {...form.register("password")}
+            />
+            <p className="mt-1 text-xs text-muted-foreground">
+              {mode === "create"
+                ? "This employee will sign in with their email and this password as an Operator."
+                : employee?.hasLogin
+                  ? "Leave blank to keep the current password. Changing the email also changes the login email."
+                  : "This employee has no linked login. Enter a password to create Operator access."}{" "}
+              Use at least 8 characters. Inactive employees cannot sign in.
+            </p>
+            {form.formState.errors.password && (
+              <p className="text-xs text-red-600">
+                {form.formState.errors.password.message}
+              </p>
+            )}
+          </div>
         </div>
       )}
     />

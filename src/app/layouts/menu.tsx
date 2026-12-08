@@ -22,13 +22,8 @@ export const MENU: MenuItem[] = [
     icon: BookOpen,
     children: [
       { label: "Employee", to: "/masters/employee" },
-      {
-        label: "Customer",
-        children: [
-          { label: "Type", to: "/masters/type" },
-          { label: "Details", to: "/masters/details" },
-        ],
-      },
+      { label: "Shipper Master", to: "/masters/shipper" },
+      { label: "Consignee Master", to: "/masters/consignee" },
       {
         label: "Vendor / Agent",
         children: [
@@ -36,7 +31,7 @@ export const MENU: MenuItem[] = [
           { label: "Details", to: "/masters/vendor/details" },
         ],
       },
-      { label: "Vessel", to: "/masters/vessel" },
+      { label: "Vessel Master", to: "/masters/vessel" },
       { label: "Port", to: "/masters/port" },
       { label: "Terms", to: "/masters/terms" },
       { label: "Service", to: "/masters/service" },

@@ -2,6 +2,14 @@ import { z } from "zod";
 import { DEPARTMENTS } from "../constants";
 
 export const employeeSchema = z.object({
+  password: z
+    .string()
+    .refine(
+      (value) =>
+        value === "" ||
+        (value.length >= 8 && new TextEncoder().encode(value).length <= 72),
+      "Use at least 8 characters and no more than 72 bytes",
+    ),
   isActive: z.boolean(),
   isApproved: z.boolean(),
   employeeName: z.string().trim().min(1, "Employee Name is required"),

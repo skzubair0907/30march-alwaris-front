@@ -3,6 +3,7 @@ export type EmployeeDepartment = "HOD" | "Marketing" | "Accounts" | "Other";
 export type Employee = {
   id: string;
   employeeId: string;
+  hasLogin: boolean;
   isActive: boolean;
   isApproved: boolean;
   employeeName: string;

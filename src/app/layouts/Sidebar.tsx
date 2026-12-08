@@ -45,7 +45,7 @@ export function Sidebar() {
     <UiSidebar collapsible="offcanvas">
       <SidebarHeader className="border-b border-sidebar-border bg-sidebar-primary text-sidebar-primary-foreground">
         <div className="flex h-10 items-center justify-between px-2">
-          <div className="text-sm font-semibold tracking-wide">Alwaris ERP</div>
+          <div className="text-sm font-semibold tracking-wide">Sky Bliss Shipping</div>
           <div className="text-xs text-sidebar-primary-foreground/70">
             Logistics
           </div>

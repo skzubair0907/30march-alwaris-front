@@ -1,3 +1,4 @@
+import { useAppSelector } from "@/app/hooks";
 import { useState } from "react";
 import { ResourceListPage } from "@/modules/common/shared-crud/ResourceListPage";
 import {
@@ -12,6 +13,7 @@ import { EmployeeDialog } from "@/modules/masters/employee/components/EmployeeDi
 import type { Employee } from "@/modules/masters/employee/types";
 
 export function EmployeeListPage() {
+  const isAdmin = useAppSelector((state) => state.auth.user?.role === "Admin");
   const [filters, setFilters] = useState<Omit<EmployeeFiltersValue, "search">>({
     department: "",
     activeOnly: false,
@@ -32,12 +34,14 @@ export function EmployeeListPage() {
         sortDir: "desc";
       }
     >
+      hideCreateButton={!isAdmin}
+      hideActionsColumn={!isAdmin}
       title="Employee"
       subtitle="Manage employees."
       newButtonText="New Employee"
       minTableWidth="min-w-[1600px]"
       emptyText="No employees found."
-      deleteConfirmText="Soft delete this employee?"
+      deleteConfirmText="Delete this employee and disable their linked login?"
       defaultSortBy="createdAt"
       hideIdColumn
       buildQuery={({ search, page, limit }) => ({
@@ -73,6 +77,10 @@ export function EmployeeListPage() {
           header: "Employee Name",
           getValue: (item) => item.employeeName,
           valueClassName: "font-medium text-foreground",
+        },
+        {
+          header: "Login account",
+          getValue: (item) => (item.hasLogin ? "Created" : "Not created"),
         },
         { header: "Department", getValue: (item) => item.department },
         {

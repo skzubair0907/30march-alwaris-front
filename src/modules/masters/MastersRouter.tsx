@@ -80,6 +80,8 @@ export function MastersRouter() {
       <Route path="customer" element={<PlaceholderPage title="Customer" />} />
       <Route path="type" element={<CustomerTypePage />} />
       <Route path="details" element={<CustomerListPage />} />
+      <Route path="shipper" element={<CustomerListPage title="Shipper Master" />} />
+      <Route path="consignee" element={<CustomerListPage title="Consignee Master" />} />
       <Route path="vendor">
         <Route index element={<Navigate to="details" replace />} />
         <Route path="type" element={<VendorTypePage />} />
