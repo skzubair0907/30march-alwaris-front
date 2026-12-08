@@ -35,7 +35,7 @@ const en = {
     titlePre: "Moving Trust Across",
     titleHighlight: "Borders",
     subtitle:
-      "Al Waris Shipping Lines LLC — NVOCC, freight forwarding, project cargo, transportation and warehousing, managed with integrity, precision and unwavering reliability.",
+      "Skyline Shipping Lines LLC — NVOCC, freight forwarding, project cargo, transportation and warehousing, managed with integrity, precision and unwavering reliability.",
     requestQuote: "Request a Quote",
     exploreServices: "Explore Services",
     trustLine: "Trusted handling · transparent pricing · 24/7 operations",

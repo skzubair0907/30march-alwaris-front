@@ -30,8 +30,8 @@ import type { Dict } from "./i18n/translations";
  */
 
 export const BRAND = {
-  name: "Al Waris Shipping Lines LLC",
-  legalName: "Al Waris Shipping Lines LLC",
+  name: "Skyline Shipping Lines LLC",
+  legalName: "Skyline Shipping Lines LLC",
   portalPath: "/login",
 };
 
@@ -185,7 +185,7 @@ export type Office = {
 export const OFFICES: Office[] = [
   {
     region: "United Arab Emirates",
-    company: "Al Waris Shipping Lines LLC",
+    company: "Skyline Shipping Lines LLC",
     addressLines: ["BMI Building, Unit #508", "Bur Dubai, UAE"],
     email: "ops1@alwarisshipping.com",
     mapsQuery: "BMI Building, Bank Street, Bur Dubai, Dubai, UAE",
@@ -193,7 +193,7 @@ export const OFFICES: Office[] = [
   },
   {
     region: "India",
-    company: "Trans Logicare Private Limited / Al Waris Shipping Lines LLC",
+    company: "Trans Logicare Private Limited / Skyline Shipping Lines LLC",
     addressLines: [
       "Skylark, Plot No. 63, Off B 101-110",
       "Sector 11, CBD Belapur",
