@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ResourceListPage } from "@/modules/common/shared-crud/ResourceListPage";
-import { SeaBookingDialog } from "@/modules/booking/components/SeaBookingDialog";
 import {
   SeaBookingFilters,
   type SeaBookingFiltersValue,
@@ -91,24 +90,6 @@ export function SeaBookingListPage() {
       getIdValue={(item) => item.id}
       useList={useBookings}
       useDelete={useDeleteBooking}
-      renderDialog={({ open, onOpenChange, mode, value, onSuccess }) => (
-        <SeaBookingDialog
-          key={`${mode}-${value?.id ?? "new"}-${open ? "open" : "closed"}`}
-          open={open}
-          onOpenChange={onOpenChange}
-          mode={mode}
-          value={value}
-          onSuccess={onSuccess}
-          employees={employees}
-          customers={customers}
-          ports={ports}
-          terms={terms}
-          lineOfBix={lineOfBix}
-          vessels={vessels}
-          tariffDescriptions={tariffDescriptions}
-          vendorAgents={vendorAgents}
-        />
-      )}
     />
   );
 }
