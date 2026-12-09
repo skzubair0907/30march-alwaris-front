@@ -79,7 +79,15 @@ export function Sidebar() {
                       {section.icon ? (
                         <section.icon className="h-4 w-4" />
                       ) : null}
-                      <span className="text-red-500">{section.label}</span>
+                      <span
+                        className={
+                          section.label === "Masters" || section.label === "Exports"
+                            ? undefined
+                            : "text-red-500"
+                        }
+                      >
+                        {section.label}
+                      </span>
                       <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
                     </CollapsibleTrigger>
                   </SidebarGroupLabel>
