@@ -79,7 +79,7 @@ export function Sidebar() {
                       {section.icon ? (
                         <section.icon className="h-4 w-4" />
                       ) : null}
-                      <span>{section.label}</span>
+                      <span className="text-red-500">{section.label}</span>
                       <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
                     </CollapsibleTrigger>
                   </SidebarGroupLabel>
@@ -111,7 +111,7 @@ export function Sidebar() {
                                     {item.icon ? (
                                       <item.icon className="h-4 w-4" />
                                     ) : null}
-                                    <span>{item.label}</span>
+                                    <span className="text-red-500">{item.label}</span>
                                     <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/submenu:rotate-90" />
                                   </SidebarMenuButton>
                                 </CollapsibleTrigger>
@@ -130,7 +130,7 @@ export function Sidebar() {
                                             }
                                             isActive={isPathActive(child.to)}
                                           >
-                                            <span>{child.label}</span>
+                                            <span className="text-red-500">{child.label}</span>
                                           </SidebarMenuSubButton>
                                         </SidebarMenuSubItem>
                                       ))}
@@ -146,7 +146,7 @@ export function Sidebar() {
                                 {item.icon ? (
                                   <item.icon className="h-4 w-4" />
                                 ) : null}
-                                <span>{item.label}</span>
+                                <span className="text-red-500">{item.label}</span>
                               </SidebarMenuButton>
                             ) : null}
                           </SidebarMenuItem>
@@ -172,7 +172,7 @@ export function Sidebar() {
                       {section.icon ? (
                         <section.icon className="h-4 w-4" />
                       ) : null}
-                      <span>{section.label}</span>
+                      <span className="text-red-500">{section.label}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
