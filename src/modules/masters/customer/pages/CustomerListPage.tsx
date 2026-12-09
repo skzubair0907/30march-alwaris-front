@@ -18,7 +18,8 @@ import type { Customer } from "@/modules/masters/customer/types";
 const ALL_CUSTOMER_TYPES = "__all__";
 
 export function CustomerListPage({ title = "Customer Details" }: { title?: string }) {
-  const isShipper = title === "Shipper Master";
+  const isPartyMaster = title === "Shipper Master" || title === "Consignee Master";
+  const partyLabel = title === "Consignee Master" ? "Consignee" : "Party";
   const [selectedCustomerType, setSelectedCustomerType] = useState("");
 
   const customerTypeQuery = {
@@ -55,7 +56,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
       deleteConfirmText="Delete this customer?"
       defaultSortBy="createdAt"
       hideIdColumn
-      disableCreate={!isShipper && customerTypes.length === 0}
+      disableCreate={!isPartyMaster && customerTypes.length === 0}
       buildQuery={({ search }) => ({
         search: search.trim() || undefined,
         customerTypeId: selectedCustomerType || undefined,
@@ -122,17 +123,17 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
         </>
       )}
       columns={[
-        ...(isShipper ? [] : [{
+        ...(isPartyMaster ? [] : [{
           header: "Customer Type",
           getValue: (item: Customer) => item.customerType || "-",
         }]),
         {
-          header: isShipper ? "Party Code" : "Code",
+          header: isPartyMaster ? `${partyLabel} Code` : "Code",
           getValue: (item) => item.code,
           valueClassName: "font-mono",
         },
         {
-          header: isShipper ? "Party Name" : "Customer Name",
+          header: isPartyMaster ? `${partyLabel} Name` : "Customer Name",
           getValue: (item) => item.customerName,
           valueClassName: "font-medium",
         },
@@ -141,14 +142,14 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
         { header: "State", getValue: (item) => item.state },
         { header: "Country", getValue: (item) => item.country },
         { header: "Contact Person", getValue: (item) => item.contactPerson },
-        ...(isShipper ? [{ header: "Mobile No", getValue: (item: Customer) => item.contactNo }] : [{ header: "Contact No", getValue: (item: Customer) => item.contactNo }]),
+        ...(isPartyMaster ? [{ header: "Mobile No", getValue: (item: Customer) => item.contactNo }] : [{ header: "Contact No", getValue: (item: Customer) => item.contactNo }]),
         {
-          header: isShipper ? "Email ID 1" : "Email",
+          header: isPartyMaster ? "Email ID 1" : "Email",
           getValue: (item) => item.emailId,
           valueClassName: "max-w-[220px] truncate",
         },
         {
-          header: isShipper ? "Email ID 2" : "Additional Emails",
+          header: isPartyMaster ? "Email ID 2" : "Additional Emails",
           getValue: (item) => item.additionalEmailIds?.join(", ") || "",
           valueClassName: "max-w-[240px] truncate",
         },
