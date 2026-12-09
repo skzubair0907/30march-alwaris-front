@@ -69,17 +69,17 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
         <>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-              <div className="md:col-span-8">
+              <div className={isPartyMaster ? "md:col-span-12" : "md:col-span-8"}>
                 <label className="text-xs font-medium text-muted-foreground">
                   Search
                 </label>
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Code, Customer Name, Email, City, State, Contact..."
+                  placeholder={isPartyMaster ? "Code, Party Name, Email, City, State, Contact..." : "Code, Customer Name, Email, City, State, Contact..."}
                 />
               </div>
-              <div className="md:col-span-4">
+              {!isPartyMaster ? <div className="md:col-span-4">
                 <label className="text-xs font-medium text-muted-foreground">
                   Customer Type
                 </label>
@@ -109,7 +109,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
                     ))}
                   </SelectContent>
                 </Select>
-              </div>
+              </div> : null}
             </div>
           </div>
 
@@ -122,11 +122,31 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
           ) : null}
         </>
       )}
-      columns={[
-        ...(isPartyMaster ? [] : [{
+      columns={isPartyMaster ? [
+        { header: "Party Code", getValue: (item: Customer) => item.code, valueClassName: "font-mono" },
+        { header: "Party Name", getValue: (item: Customer) => item.customerName, valueClassName: "font-medium" },
+        { header: "Contact Person", getValue: (item: Customer) => item.contactPerson },
+        { header: "Mobile No", getValue: (item: Customer) => item.contactNo },
+        { header: "PAN No", getValue: (item: Customer) => item.panNo || "" },
+        { header: "Address", getValue: (item: Customer) => item.address || "" },
+        { header: "Address #1", getValue: () => "" },
+        { header: "Address #2", getValue: () => "" },
+        { header: "City", getValue: (item: Customer) => item.city },
+        { header: "Pincode", getValue: (item: Customer) => item.pincode },
+        { header: "State", getValue: (item: Customer) => item.state },
+        { header: "Country", getValue: (item: Customer) => item.country },
+        { header: "Email ID 1", getValue: (item: Customer) => item.emailId },
+        { header: "Email ID 2", getValue: (item: Customer) => item.additionalEmailIds?.join(", ") || "" },
+        { header: "User ID", getValue: () => "" },
+        { header: "Password", getValue: () => "" },
+        { header: "State Code", getValue: (item: Customer) => item.stateCode || "" },
+        { header: "GST No.", getValue: (item: Customer) => item.gstVatNo || "" },
+        { header: "Mail", getValue: (item: Customer) => (item.mail === "Y" ? "Y" : "N") },
+      ] : [
+        {
           header: "Customer Type",
           getValue: (item: Customer) => item.customerType || "-",
-        }]),
+        },
         {
           header: isPartyMaster ? `${partyLabel} Code` : "Code",
           getValue: (item) => item.code,
