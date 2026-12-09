@@ -55,7 +55,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
       deleteConfirmText="Delete this customer?"
       defaultSortBy="createdAt"
       hideIdColumn
-      disableCreate={customerTypes.length === 0}
+      disableCreate={!isShipper && customerTypes.length === 0}
       buildQuery={({ search }) => ({
         search: search.trim() || undefined,
         customerTypeId: selectedCustomerType || undefined,
