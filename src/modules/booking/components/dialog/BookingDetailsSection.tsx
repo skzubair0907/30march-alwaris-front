@@ -58,6 +58,40 @@ export function BookingDetailsSection({
 }: BookingDetailsSectionProps) {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-background p-3">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-6">
+        <Field label="Booking No."><Input value="System Generated" readOnly /></Field>
+        {renderDateField("jobDate", "Booking Date")}
+        <Field label="Rate Agreed By"><Input placeholder="Select employee" /></Field>
+        <Field label="Booking Party"><Input placeholder="Select customer" /></Field>
+        <Field label="Attention"><Input placeholder="" /></Field>
+        <Field label="DO Validity"><Input type="date" /></Field>
+        <Field label="Free Day Export (LINE DETENTION)"><Input defaultValue="0" /></Field>
+        <Field label="Free Day Import (LINE DETENTION)"><Input defaultValue="0" /></Field>
+        <Field label="Free Day Export (DEM DETENTION)"><Input defaultValue="0" /></Field>
+        <Field label="Free Day Import (DEM DETENTION)"><Input defaultValue="0" /></Field>
+        <Field label="PORTNET REF NO"><Input /></Field>
+        <Field label="BL Prefix Line"><Input placeholder="Select line" /></Field>
+        <Field label="INLAND FROM" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="PORT OF LOADING" className="md:col-span-2"><Input placeholder="Select port" /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="TRANSHIPMENT #1" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="TRANSHIPMENT #2" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="TRANSHIPMENT #3" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="PORT OF DESTINATION" className="md:col-span-2"><Input placeholder="Select port" /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="INLAND To" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="DELIVERY AGENT" className="md:col-span-2"><Input /></Field>
+        <Field label="BR/AGENT"><Input /></Field>
+        <Field label="Paymode"><Input defaultValue="Prepaid" /></Field>
+        <Field label="Detn. Tariff"><Input defaultValue="$" /></Field>
+        <label className="flex items-center gap-2 self-end pb-2 md:col-span-2"><input type="checkbox" /> NOMINATION</label>
+      </div>
+      <div className="hidden">
       <h3 className="text-sm font-semibold">Booking Details</h3>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
         <Field label="Job No">
@@ -349,6 +383,7 @@ export function BookingDetailsSection({
             </SelectContent>
           </Select>
         </Field>
+      </div>
       </div>
     </div>
   );
