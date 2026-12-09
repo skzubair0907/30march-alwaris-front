@@ -235,7 +235,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onInlineEditField={actions.onInlineEditField}
           />
 
-          <IncomeSection
+          {/* Income and expense sections are intentionally omitted to match the reference booking workflow. */}{false && <IncomeSection
             incomeForm={state.incomeForm}
             incomeRows={state.incomeRows}
             incomeInlineEditingId={state.incomeInlineEditingId}
@@ -253,9 +253,9 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onSaveIncomeInlineEdit={actions.onSaveIncomeInlineEdit}
             onDeleteIncome={actions.onDeleteIncome}
             onIncomeInlineEditField={actions.onIncomeInlineEditField}
-          />
+          />}
 
-          <ExpenseSection
+          {false && <ExpenseSection
             expenseForm={state.expenseForm}
             expenseRows={state.expenseRows}
             expenseInlineEditingId={state.expenseInlineEditingId}
@@ -273,21 +273,8 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onSaveExpenseInlineEdit={actions.onSaveExpenseInlineEdit}
             onDeleteExpense={actions.onDeleteExpense}
             onExpenseInlineEditField={actions.onExpenseInlineEditField}
-          />
+          />}
 
-          <div className="rounded-lg border border-border bg-background p-3">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-              <Field label="Total Income In AED">
-                <Input value={state.incomeTotalInAed.toFixed(2)} readOnly />
-              </Field>
-              <Field label="Total Expense In AED">
-                <Input value={state.expenseTotalInAed.toFixed(2)} readOnly />
-              </Field>
-              <Field label="Net Amount In AED">
-                <Input value={state.netAmountInAed.toFixed(2)} readOnly />
-              </Field>
-            </div>
-          </div>
         </div>
       )}
     />
