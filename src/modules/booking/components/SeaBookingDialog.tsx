@@ -178,13 +178,13 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
       mode={mode}
       value={value ?? null}
       onSuccess={onSuccess}
-      createTitle="Add Sea Booking"
-      editTitle="Edit Sea Booking"
+      createTitle="Add New Booking Shipment"
+      editTitle="Edit Booking Shipment"
       dialogContentClassName="max-h-[92vh] w-[calc(100vw-2rem)] sm:w-[1200px] sm:max-w-[1200px] overflow-y-auto"
       customSubmit={actions.onSubmit}
       customIsPending={state.isSubmitting}
       customDisableSubmit={state.isSubmitting || state.bookingRows.length === 0}
-      submitLabelCreate="Create Sea Booking"
+      submitLabelCreate="Create Booking Shipment"
       submitLabelEdit="Save Changes"
       renderBody={() => (
         <div className="space-y-4 py-2">

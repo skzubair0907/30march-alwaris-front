@@ -80,7 +80,7 @@ export function ShipmentSection({
 }: ShipmentSectionProps) {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-background p-3">
-      <h3 className="text-sm font-semibold">Shipment Details</h3>
+      <h3 className="text-sm font-semibold">Vessel Details</h3>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
         <Field label="Generate Reference" className="md:col-span-2">
           <div className="flex items-center gap-2">
