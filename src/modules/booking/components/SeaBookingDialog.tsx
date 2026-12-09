@@ -180,7 +180,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
       onSuccess={onSuccess}
       createTitle="Add New Booking Shipment"
       editTitle="Edit Booking Shipment"
-      dialogContentClassName="h-[calc(100vh-1rem)] max-h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-none overflow-y-auto rounded-none sm:h-screen sm:max-h-screen sm:w-screen"
+      dialogContentClassName="!left-0 !top-0 !translate-x-0 !translate-y-0 !h-screen !max-h-screen !w-screen !max-w-none min-w-[1200px] overflow-y-auto rounded-none"
       customSubmit={actions.onSubmit}
       customIsPending={state.isSubmitting}
       customDisableSubmit={state.isSubmitting || state.bookingRows.length === 0}
