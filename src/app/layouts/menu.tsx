@@ -49,6 +49,11 @@ export const MENU: MenuItem[] = [
     ],
   },
   {
+    label: "Exports",
+    icon: FileText,
+    children: [{ label: "Booking Shipment", to: "/booking/sea" }],
+  },
+  {
     label: "Booking",
     icon: ClipboardList,
     children: [

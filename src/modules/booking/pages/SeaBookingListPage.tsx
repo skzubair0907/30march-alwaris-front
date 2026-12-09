@@ -30,9 +30,9 @@ export function SeaBookingListPage() {
 
   return (
     <ResourceListPage<SeaBooking, SeaBookingTableQuery>
-      title="Sea Booking"
-      subtitle="Manage sea bookings."
-      newButtonText="Add Booking"
+      title="Booking Shipment"
+      subtitle="Manage booking shipments."
+      newButtonText="Add New Booking"
       minTableWidth="min-w-[1300px]"
       emptyText="No bookings found."
       deleteConfirmText="Delete this booking?"
