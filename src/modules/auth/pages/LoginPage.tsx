@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { useLogin } from "@/modules/auth/hooks";
 import { useAppDispatch } from "@/app/hooks";
 import { setAuth } from "@/modules/auth/authSlice";
+import { Eye, EyeOff } from "lucide-react";
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -20,6 +21,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const loginMutation = useLogin();
 
   const defaultValues = useMemo<FormValues>(
@@ -86,12 +88,24 @@ export function LoginPage() {
             >
               Password
             </label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              {...form.register("password")}
-            />
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                className="pr-10"
+                {...form.register("password")}
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
             {form.formState.errors.password ? (
               <div className="text-xs text-red-600">
                 {form.formState.errors.password.message}
