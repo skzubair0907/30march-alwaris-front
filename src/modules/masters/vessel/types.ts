@@ -1,7 +1,9 @@
 export type Vessel = {
   id: string;
   code: number | null;
+  vesselCode: string;
   vesselName: string;
+  imoCode: string;
   createdAt: string;
   updatedAt: string;
 };

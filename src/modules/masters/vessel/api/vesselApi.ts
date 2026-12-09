@@ -8,20 +8,20 @@ import type {
 const vesselApi = createResourceApi<
   Vessel,
   VesselListQuery,
-  Pick<Vessel, "vesselName">
+  Pick<Vessel, "vesselCode" | "vesselName" | "imoCode">
 >("/vessels");
 
 export async function listVessels(query: VesselListQuery) {
   return vesselApi.list(query) as Promise<VesselListResult>;
 }
 
-export async function createVessel(payload: Pick<Vessel, "vesselName">) {
+export async function createVessel(payload: Pick<Vessel, "vesselCode" | "vesselName" | "imoCode">) {
   return vesselApi.create(payload);
 }
 
 export async function updateVessel(
   id: string,
-  payload: Partial<Pick<Vessel, "vesselName">>,
+  payload: Partial<Pick<Vessel, "vesselCode" | "vesselName" | "imoCode">>,
 ) {
   return vesselApi.update(id, payload);
 }

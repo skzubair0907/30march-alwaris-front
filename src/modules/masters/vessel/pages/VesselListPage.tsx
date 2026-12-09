@@ -8,19 +8,27 @@ export function VesselListPage() {
       title="Vessel"
       subtitle="Manage vessel master data."
       newButtonText="New Vessel"
-      searchPlaceholder="Search vessel name..."
-      minTableWidth="min-w-[600px]"
+      searchPlaceholder="Search vessel code, name or IMO code..."
+      minTableWidth="min-w-[800px]"
       emptyText="No vessels found."
       deleteConfirmText="Delete this vessel?"
       defaultSortBy="createdAt"
       columns={[
         {
+          header: "Vessel Code",
+          getValue: (item) => item.vesselCode,
+        },
+        {
           header: "Vessel Name",
           getValue: (item) => item.vesselName,
           valueClassName: "font-medium",
         },
+        {
+          header: "IMO Code",
+          getValue: (item) => item.imoCode,
+        },
       ]}
-      getIdValue={(item) => item.code}
+      getIdValue={(item) => item.id}
       useList={useVessels}
       useDelete={useDeleteVessel}
       renderDialog={({ open, onOpenChange, mode, value, onSuccess }) => (

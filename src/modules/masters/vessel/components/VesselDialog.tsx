@@ -22,16 +22,20 @@ export function VesselDialog({
   onSuccess,
 }: VesselDialogProps) {
   return (
-    <ResourceDialog<Vessel, Pick<Vessel, "vesselName">, "vesselName">
+    <ResourceDialog<
+      Vessel,
+      Pick<Vessel, "vesselCode" | "vesselName" | "imoCode">,
+      "vesselCode" | "vesselName" | "imoCode"
+    >
       open={open}
       onOpenChange={onOpenChange}
       mode={mode}
       value={value}
       onSuccess={onSuccess}
-      createTitle="ADD NEW VESSEL NAME"
-      editTitle="Edit Vessel Name"
+      createTitle="Vessel Detail"
+      editTitle="Edit Vessel Detail"
       fields={VESSEL_DIALOG_FIELDS}
-      toPayload={(values) => ({ vesselName: values.vesselName })}
+      toPayload={(values) => values}
       useCreate={useCreateVessel}
       useUpdate={useUpdateVessel}
     />
