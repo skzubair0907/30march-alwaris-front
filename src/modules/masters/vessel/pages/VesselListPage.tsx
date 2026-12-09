@@ -12,6 +12,7 @@ export function VesselListPage() {
       minTableWidth="min-w-[800px]"
       emptyText="No vessels found."
       deleteConfirmText="Delete this vessel?"
+      hideIdColumn
       defaultSortBy="createdAt"
       columns={[
         {
