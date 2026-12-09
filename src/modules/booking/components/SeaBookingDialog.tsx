@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
@@ -68,6 +69,8 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   } = props;
 
   const { state, actions } = useSeaBookingForm({ mode, value, onSuccess });
+  const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
+  const [searchValue, setSearchValue] = useState("");
 
   function parseDateInput(val: string): Date | undefined {
     if (!val) return undefined;
@@ -190,10 +193,10 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
         <div className="space-y-4 py-2">
           <div className="flex items-center justify-between border-b border-border pb-2">
             <div className="flex gap-1">
-              <Button type="button" className="rounded-none bg-orange-600 text-white hover:bg-orange-700">
+              <Button type="button" onClick={() => setActiveTab("booking")} className="rounded-none bg-orange-600 text-white hover:bg-orange-700">
                 Booking
               </Button>
-              <Button type="button" variant="secondary" className="rounded-none">
+              <Button type="button" onClick={() => setActiveTab("search")} variant="secondary" className="rounded-none">
                 Search DO
               </Button>
             </div>
@@ -201,7 +204,26 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
               Save
             </Button>
           </div>
-          <BookingDetailsSection
+          {activeTab === "search" ? (
+            <div className="space-y-4 rounded-lg border border-border bg-background p-4">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
+                <Field label="From Date"><Input type="date" /></Field>
+                <Field label="To Date"><Input type="date" /></Field>
+                <Field label="Searching Criteria"><Input placeholder="Select criteria" /></Field>
+                <Field label="Condition"><Input placeholder="Select condition" /></Field>
+                <Field label="Value"><Input value={searchValue} onChange={(e) => setSearchValue(e.target.value)} /></Field>
+              </div>
+              <div className="flex gap-2">
+                <Button type="button" onClick={() => setSearchValue((value) => value.trim())}>Apply Filter</Button>
+                <Button type="button" variant="secondary">Edit</Button>
+                <Button type="button" variant="secondary">Print</Button>
+                <Button type="button" variant="secondary">PDF</Button>
+                <Button type="button" variant="secondary">Excel</Button>
+                <Button type="button" variant="secondary">Mail</Button>
+              </div>
+              <div className="min-h-[300px] rounded-md border border-border" />
+            </div>
+          ) : <BookingDetailsSection
             form={state.form}
             employees={employees}
             customers={customers}
@@ -211,9 +233,9 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             updateField={actions.updateField}
             renderDateField={renderDateField}
             renderInputField={renderInputField}
-          />
+          />}
 
-          <ShipmentSection
+          {activeTab === "booking" && <ShipmentSection
             form={state.form}
             vessels={vessels}
             bookingRows={state.bookingRows}
@@ -233,7 +255,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onSaveInlineEdit={actions.onSaveInlineEdit}
             onDelete={actions.onDelete}
             onInlineEditField={actions.onInlineEditField}
-          />
+          />}
 
           {/* Income and expense sections are intentionally omitted to match the reference booking workflow. */}{false && <IncomeSection
             incomeForm={state.incomeForm}
