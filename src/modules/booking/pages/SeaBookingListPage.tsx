@@ -38,6 +38,7 @@ export function SeaBookingListPage() {
       deleteConfirmText="Delete this booking?"
       defaultSortBy="createdAt"
       hideIdColumn
+      hideTable
       buildQuery={({ search, page, limit }) =>
         buildSeaBookingTableQuery({
           search,

@@ -88,6 +88,7 @@ interface ResourceListPageProps<
   }) => React.ReactNode;
   hideDefaultSearch?: boolean;
   hideIdColumn?: boolean;
+  hideTable?: boolean;
   useList: (query: TQuery) => {
     data?: {
       items: TItem[];
@@ -135,6 +136,7 @@ export function ResourceListPage<
   renderFilters,
   hideDefaultSearch,
   hideIdColumn,
+  hideTable,
   useList,
   useDelete,
   renderDialog,
@@ -328,7 +330,7 @@ export function ResourceListPage<
         </div>
       ) : null}
 
-      <div className="overflow-auto rounded-xl border border-border bg-card shadow-sm min-h-[420px]">
+      {hideTable ? null : <div className="overflow-auto rounded-xl border border-border bg-card shadow-sm min-h-[420px]">
         <Table className={minTableWidth}>
           <TableHeader className="bg-muted/35">
             <TableRow>
@@ -402,9 +404,9 @@ export function ResourceListPage<
             )}
           </TableBody>
         </Table>
-      </div>
+      </div>}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm md:flex-row md:items-center md:justify-between">
+      {hideTable ? null : <div className="flex flex-col gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-muted-foreground">
           Showing {rangeStart} - {rangeEnd} of {total}
         </div>
@@ -510,7 +512,7 @@ export function ResourceListPage<
         <div className="text-xs text-muted-foreground md:hidden">
           Page {page} of {totalPages}
         </div>
-      </div>
+      </div>}
 
       {hideActionsColumn ? null : (
         <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
