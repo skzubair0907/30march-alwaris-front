@@ -9,12 +9,24 @@ import {
   useBookings,
   useDeleteBooking,
 } from "@/modules/booking/hooks/useBookings";
+import { useSeaBookingMasterData } from "@/modules/booking/hooks/useSeaBookingMasterData";
 import type { SeaBooking, SeaBookingTableQuery } from "@/modules/booking/types";
 
 export function SeaBookingListPage() {
   const [filters, setFilters] = useState<SeaBookingFiltersValue>({
     search: "",
   });
+  const {
+    employees,
+    customers,
+    ports,
+    terms,
+    lineOfBix,
+    vessels,
+    tariffDescriptions,
+    vendorAgents,
+  } = useSeaBookingMasterData();
+
   return (
     <ResourceListPage<SeaBooking, SeaBookingTableQuery>
       title="Booking Shipment"
