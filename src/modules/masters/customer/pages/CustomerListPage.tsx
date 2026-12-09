@@ -18,6 +18,7 @@ import type { Customer } from "@/modules/masters/customer/types";
 const ALL_CUSTOMER_TYPES = "__all__";
 
 export function CustomerListPage({ title = "Customer Details" }: { title?: string }) {
+  const isShipper = title === "Shipper Master";
   const [selectedCustomerType, setSelectedCustomerType] = useState("");
 
   const customerTypeQuery = {
@@ -121,17 +122,17 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
         </>
       )}
       columns={[
-        {
+        ...(isShipper ? [] : [{
           header: "Customer Type",
-          getValue: (item) => item.customerType || "-",
-        },
+          getValue: (item: Customer) => item.customerType || "-",
+        }]),
         {
-          header: "Code",
+          header: isShipper ? "Party Code" : "Code",
           getValue: (item) => item.code,
           valueClassName: "font-mono",
         },
         {
-          header: "Customer Name",
+          header: isShipper ? "Party Name" : "Customer Name",
           getValue: (item) => item.customerName,
           valueClassName: "font-medium",
         },
@@ -140,17 +141,18 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
         { header: "State", getValue: (item) => item.state },
         { header: "Country", getValue: (item) => item.country },
         { header: "Contact Person", getValue: (item) => item.contactPerson },
-        { header: "Contact No", getValue: (item) => item.contactNo },
+        ...(isShipper ? [{ header: "Mobile No", getValue: (item: Customer) => item.contactNo }] : [{ header: "Contact No", getValue: (item: Customer) => item.contactNo }]),
         {
-          header: "Email",
+          header: isShipper ? "Email ID 1" : "Email",
           getValue: (item) => item.emailId,
           valueClassName: "max-w-[220px] truncate",
         },
         {
-          header: "Additional Emails",
+          header: isShipper ? "Email ID 2" : "Additional Emails",
           getValue: (item) => item.additionalEmailIds?.join(", ") || "",
           valueClassName: "max-w-[240px] truncate",
         },
+        { header: "State Code", getValue: (item) => item.stateCode || "" },
         { header: "GST No", getValue: (item) => item.gstVatNo || "" },
         { header: "Credit Days", getValue: (item) => item.creditDays },
         { header: "PAN No", getValue: (item) => item.panNo || "" },
