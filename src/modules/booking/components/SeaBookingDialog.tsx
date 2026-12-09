@@ -188,6 +188,19 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
       submitLabelEdit="Save Changes"
       renderBody={() => (
         <div className="space-y-4 py-2">
+          <div className="flex items-center justify-between border-b border-border pb-2">
+            <div className="flex gap-1">
+              <Button type="button" className="rounded-none bg-orange-600 text-white hover:bg-orange-700">
+                Booking
+              </Button>
+              <Button type="button" variant="secondary" className="rounded-none">
+                Search DO
+              </Button>
+            </div>
+            <Button type="submit" disabled={state.isSubmitting}>
+              Save
+            </Button>
+          </div>
           <BookingDetailsSection
             form={state.form}
             employees={employees}

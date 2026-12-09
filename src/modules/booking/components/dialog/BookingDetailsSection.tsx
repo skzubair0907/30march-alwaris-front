@@ -59,7 +59,7 @@ export function BookingDetailsSection({
   return (
     <div className="space-y-3 rounded-lg border border-border bg-background p-3">
       <h3 className="text-sm font-semibold">Booking Details</h3>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
         <Field label="Job No">
           <Input value="" readOnly placeholder="System Generated" />
         </Field>
