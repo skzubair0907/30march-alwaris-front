@@ -81,7 +81,7 @@ export function ShipmentSection({
   return (
     <div className="space-y-3 rounded-lg border border-border bg-background p-3">
       <h3 className="text-sm font-semibold">Vessel Details</h3>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
         <Field label="Generate Reference" className="md:col-span-2">
           <div className="flex items-center gap-2">
             <Input
@@ -95,7 +95,16 @@ export function ShipmentSection({
               type="button"
               disabled={isGeneratingReference}
             >
-              {isGeneratingReference ? "Generating..." : "Generate"}
+              {isGeneratingReference ? "Generating..." : "Generate Ref."}
+            </Button>
+            <Button
+              onClick={createNextReference}
+              size="sm"
+              type="button"
+              variant="secondary"
+              disabled={isGeneratingReference}
+            >
+              Generate DO No
             </Button>
           </div>
         </Field>
