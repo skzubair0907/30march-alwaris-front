@@ -45,9 +45,9 @@ export function BookingDetailsSection({ form, bookingNo, employees, customers, p
     </div>
   );
 
-  return <section className="space-y-3 rounded-lg border border-border bg-background p-3">
+  return <section className="min-w-0 space-y-3 rounded-lg border border-border bg-background p-3">
     <h3 className="text-sm font-semibold">Booking Details</h3>
-    <div className="grid grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12">
+    <div className="grid min-w-0 grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 [&>*]:min-w-0">
       <Field label="Booking No." className="xl:col-span-2"><Input value={bookingNo ? String(bookingNo) : "System Generated"} readOnly /></Field>
       <Field label="Booking Date" className="xl:col-span-2"><Input type="date" value={form.jobDate} onChange={(e) => updateField("jobDate", e.target.value)} /></Field>
       {pick("Rate Agreed By", "rateAgreedBy", employeeOptions, "Select employee", "xl:col-span-2")}
