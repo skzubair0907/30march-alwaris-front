@@ -80,7 +80,23 @@ export function ShipmentSection({
 }: ShipmentSectionProps) {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-background p-3">
-      <h3 className="text-sm font-semibold">Vessel Details</h3>
+      <div className="flex items-center gap-4 bg-cyan-900/30 px-3 py-2">
+        <h3 className="text-base font-semibold uppercase">Vessel Details</h3>
+        <Button type="button" onClick={createNextReference} disabled={isGeneratingReference}>GENERATE REF.</Button>
+        <Button type="button" variant="secondary" onClick={createNextReference} disabled={isGeneratingReference}>GENERATE DO NO</Button>
+      </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
+        <Field label="Vessel Name"><Select value={form.vessel} onValueChange={(v) => updateField("vessel", v)}><SelectTrigger><span>{vessels.find((x) => x.id === form.vessel)?.vesselName ?? "Select vessel"}</span></SelectTrigger><SelectContent>{vessels.map((v) => <SelectItem key={v.id} value={v.id}>{v.vesselName}</SelectItem>)}</SelectContent></Select></Field>
+        <Field label="Voyage No"><Input placeholder="Enter Voyage No" /></Field><Field label="Gate Of Port"><Input /></Field><Field label="Line code"><Input /></Field><Field label="Via No"><Input /></Field><Field label="Rot No"><Input /></Field>
+        <Field label="ETA"><Input type="date" /></Field><Field label="ETD"><Input type="date" /></Field><Field label="ITA"><Input type="date" /></Field><Field label="Cut Off"><Input type="date" /></Field><Field label="Cut Off Time"><Input type="time" /></Field><Field label="Doc Cut"><Input type="date" /></Field>
+        <Field label="Doc Cut Time"><Input type="time" /></Field><Field label="SI Cut"><Input type="date" /></Field><Field label="SI Cut Time"><Input type="time" /></Field><Field label="Loadlist Cut"><Input type="date" /></Field><Field label="Loadlist Cut Time"><Input type="time" /></Field><Field label="CARRIER"><Input /></Field>
+        <Field label="Ref No."><Input /></Field><Field label="DO No."><Input /></Field><Field label="Quantity"><Input type="number" /></Field><Field label="Size"><Input /></Field><Field label="Type"><Input /></Field><Field label="Currency"><Input /></Field>
+        <Field label="Freight / Cont"><Input /></Field><Field label="THC / Cont"><Input /></Field><Field label="Weight / Cont"><Input /></Field><Field label="Commodity"><Input /></Field><Field label="Class"><Input /></Field><Field label="UN No."><Input /></Field>
+        <Field label="Depot"><Input /></Field><Field label="S.A. Code"><Input /></Field><Field label="SHIP ID"><Input /></Field><Field label="SCN CODE"><Input /></Field><Field label="Status"><Input defaultValue="FCL" /></Field><Field label="No of BL"><Input /></Field>
+        <Field label="Port DO No."><Input /></Field><Field label="Remarks"><Input /></Field><Field label="Shipper Name"><Input /></Field><Field label="Feeder Vessel"><Input /></Field><Field label="Feeder Voyage"><Input /></Field><Field label="Feeder ETD"><Input type="date" /></Field>
+        <Field label="Commodity Description"><Input /></Field><Field label="Sales Discount"><Input /></Field><Field label="Container Line"><Input /></Field><div className="flex items-end"><Button type="button" onClick={onAddOrUpdateRecord}>INSERT</Button></div>
+      </div>
+      <div className="hidden">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
         <Field label="Generate Reference" className="md:col-span-2">
           <div className="flex items-center gap-2">
@@ -188,7 +204,7 @@ export function ShipmentSection({
             rows={3}
           />
         </Field>
-      </div>
+      </div></div>
 
       <div className="flex items-center gap-2">
         <Button variant="secondary" onClick={resetForm} type="button">
