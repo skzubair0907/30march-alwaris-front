@@ -297,6 +297,23 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onExpenseInlineEditField={actions.onExpenseInlineEditField}
           />}
 
+          {activeTab === "booking" && (
+            <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 md:grid-cols-3">
+              <div className="space-y-3 md:col-span-1">
+                <Button type="button" className="w-full bg-green-600 text-white hover:bg-green-700">EDIT</Button>
+                <Field label="Booking Status">
+                  <Input defaultValue="Done" />
+                </Field>
+                <Field label="Status Remarks">
+                  <textarea rows={5} className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" />
+                </Field>
+              </div>
+              <Field label="SRR Mail Body" className="md:col-span-2">
+                <textarea rows={9} className="h-full min-h-[180px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" />
+              </Field>
+            </div>
+          )}
+
         </div>
       )}
     />
