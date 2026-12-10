@@ -176,17 +176,57 @@ export function CustomerDialog({
       mode={mode}
       value={value}
       onSuccess={onSuccess}
-      createTitle="Add New Customer Details"
-      editTitle="Edit Customer Details"
-      dialogContentClassName="max-h-[92vh] w-[calc(100vw-2rem)] sm:w-[800px] sm:max-w-[800px] overflow-y-auto"
+      createTitle={consigneeMaster ? "Add New Consignee Details" : partyMaster ? "Add New Shipper Details" : "Add New Customer Details"}
+      editTitle={consigneeMaster ? "Edit Consignee Details" : partyMaster ? "Edit Shipper Details" : "Edit Customer Details"}
+      dialogContentClassName={consigneeMaster ? "max-h-[92vh] w-[calc(100vw-2rem)] sm:w-[min(1000px,calc(100vw-2rem))] sm:max-w-[1000px] overflow-y-auto" : "max-h-[92vh] w-[calc(100vw-2rem)] sm:w-[800px] sm:max-w-[800px] overflow-y-auto"}
       customSubmit={async () => {
         await form.handleSubmit(onSubmit)();
       }}
       customIsPending={isPending}
       customDisableSubmit={isPending || !form.formState.isValid || (!partyMaster && !customerTypeId)}
-      submitLabelCreate="Create Customer"
+      submitLabelCreate={consigneeMaster ? "Create Consignee" : partyMaster ? "Create Shipper" : "Create Customer"}
       submitLabelEdit="Save Changes"
-      renderBody={() => partyMaster && !consigneeMaster ? (
+      renderBody={() => consigneeMaster ? (
+        <div className="grid grid-cols-1 gap-x-5 gap-y-4 py-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Field label="Consignee Code">
+            <Input value={mode === "edit" ? String(value?.code ?? "") : "System Generated"} disabled />
+          </Field>
+          <Field label="Consignee Name" className="sm:col-span-1 xl:col-span-2" error={form.formState.errors.customerName?.message}>
+            <Input {...form.register("customerName")} placeholder="Enter Consignee Name" />
+          </Field>
+          <Field label="Mail">
+            <div className="flex h-9 items-center">
+              <Checkbox checked={mail === true} onCheckedChange={(checked) => form.setValue("mail", checked === true, { shouldDirty: true, shouldValidate: true })} />
+            </div>
+          </Field>
+
+          <Field label="Contact Person" error={form.formState.errors.contactPerson?.message}><Input {...form.register("contactPerson")} placeholder="Enter Contact Person" /></Field>
+          <Field label="Contact No"><Input {...form.register("contactNo")} placeholder="Enter Contact No" /></Field>
+          <Field label="Mobile No"><Input {...form.register("mobileNo")} placeholder="Enter Mobile No" /></Field>
+          <Field label="Pan No."><Input {...form.register("panNo")} placeholder="Enter Pan No." /></Field>
+
+          <Field label="Address" className="sm:col-span-2 xl:col-span-2" error={form.formState.errors.address?.message}>
+            <textarea {...form.register("address")} rows={3} placeholder="Enter Address" className="flex min-h-24 w-full resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring" />
+          </Field>
+          <Field label="Address #1"><Input {...form.register("address1")} placeholder="Enter Address #1" /></Field>
+          <Field label="Address #2"><Input {...form.register("address2")} placeholder="Enter Address #2" /></Field>
+
+          <Field label="City" error={form.formState.errors.city?.message}><Input {...form.register("city")} placeholder="Enter City" /></Field>
+          <Field label="Pincode" error={form.formState.errors.pincode?.message}><Input {...form.register("pincode")} placeholder="Enter Pincode" /></Field>
+          <Field label="State" error={form.formState.errors.state?.message}><Input {...form.register("state")} placeholder="Enter State" /></Field>
+          <Field label="Country" error={form.formState.errors.country?.message}><Input {...form.register("country")} placeholder="Enter Country" /></Field>
+
+          <Field label="Email ID 1" error={form.formState.errors.emailId?.message}><Input type="email" {...form.register("emailId")} placeholder="Enter Email ID 1" /></Field>
+          <Field label="Email ID 2" error={form.formState.errors.emailId2?.message}><Input type="email" {...form.register("emailId2")} placeholder="Enter Email ID 2" /></Field>
+          <Field label="State Code"><Input {...form.register("stateCode")} placeholder="Enter State Code" /></Field>
+          <Field label="GST No."><Input {...form.register("gstVatNo")} placeholder="Enter GST No." /></Field>
+
+          <Field label="Service Tax No"><Input {...form.register("serviceTaxNo")} placeholder="Enter Service Tax No" /></Field>
+          <Field label="User ID"><Input {...form.register("userId")} placeholder="Enter User ID" /></Field>
+          <Field label="Password"><Input type="password" autoComplete="new-password" {...form.register("password")} placeholder={mode === "edit" ? "Leave blank to keep current password" : "Enter Password"} /></Field>
+          <Field label="Credit Days"><Input type="number" min={0} {...form.register("creditDays", { valueAsNumber: true })} /></Field>
+        </div>
+      ) : partyMaster ? (
         <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Party Code"><Input value={mode === "edit" ? String(value?.code ?? "") : "System Generated"} disabled /></Field>
           <Field label="Party Name" error={form.formState.errors.customerName?.message}><Input {...form.register("customerName")} placeholder="Enter Party Name" /></Field>
