@@ -212,6 +212,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
           value={value}
           customerTypes={customerTypes}
           onSuccess={onSuccess}
+          partyMaster={isPartyMaster}
         />
       )}
     />

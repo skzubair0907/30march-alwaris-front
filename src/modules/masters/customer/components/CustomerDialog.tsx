@@ -35,6 +35,7 @@ interface CustomerDialogProps {
   customerTypes: CustomerType[];
   value?: Customer | null;
   onSuccess?: () => void;
+  partyMaster?: boolean;
 }
 
 export function CustomerDialog({
@@ -44,6 +45,7 @@ export function CustomerDialog({
   customerTypes,
   value,
   onSuccess,
+  partyMaster = false,
 }: CustomerDialogProps) {
   const createMutation = useCreateCustomer();
   const updateMutation = useUpdateCustomer();
@@ -97,7 +99,7 @@ export function CustomerDialog({
   );
 
   const form = useForm<CustomerSchema>({
-    resolver: zodResolver(customerSchema),
+    resolver: zodResolver(customerSchema) as any,
     defaultValues: defaults,
     values: open ? formValues : defaults,
     mode: "onChange",
@@ -157,12 +159,12 @@ export function CustomerDialog({
         await form.handleSubmit(onSubmit)();
       }}
       customIsPending={isPending}
-      customDisableSubmit={isPending || !form.formState.isValid}
+      customDisableSubmit={isPending || !form.formState.isValid || (!partyMaster && !customerTypeId)}
       submitLabelCreate="Create Customer"
       submitLabelEdit="Save Changes"
       renderBody={() => (
         <div className="grid grid-cols-1 gap-4 py-4 md:grid-cols-12">
-          <Field
+          {!partyMaster && <Field
             label="Customer Type"
             className="md:col-span-3"
             error={form.formState.errors.customerTypeId?.message}
@@ -192,7 +194,7 @@ export function CustomerDialog({
                 ))}
               </SelectContent>
             </Select>
-          </Field>
+          </Field>}
 
           <Field label="Code" className="md:col-span-2">
             <Input
@@ -220,13 +222,13 @@ export function CustomerDialog({
             </div>
           </Field>
 
-          <ResourceFormFields form={form} fields={CUSTOMER_MAIN_FIELDS} />
+          <ResourceFormFields form={form} fields={CUSTOMER_MAIN_FIELDS.map((field) => field.name === "customerName" && partyMaster ? { ...field, label: "Party Name", placeholder: "Enter Party Name" } : field)} />
 
           <div className="grid grid-cols-1 gap-4 md:col-span-5 md:grid-cols-2">
             <ResourceFormFields form={form} fields={CUSTOMER_LOCATION_FIELDS} />
           </div>
 
-          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS} />
+          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS.map((field) => field.name === "contactNo" && partyMaster ? { ...field, label: "Mobile No", placeholder: "Enter Mobile No" } : field)} />
 
           <div className="grid grid-cols-1 gap-4 md:col-span-5 md:grid-cols-2">
             <ResourceFormFields

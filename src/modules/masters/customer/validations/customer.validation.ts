@@ -13,7 +13,7 @@ function isValidEmailList(input: string): boolean {
 }
 
 export const customerSchema = z.object({
-  customerTypeId: z.string().trim().min(1, "Customer Type is required"),
+  customerTypeId: z.string().trim().default(""),
   mail: z.string().trim().optional(),
   customerName: z.string().trim().min(1, "Customer Name is required"),
   address: z.string().trim().min(1, "Address is required"),
