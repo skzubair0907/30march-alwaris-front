@@ -11,7 +11,7 @@ export type Customer = {
   code: number;
   customerTypeId: string;
   customerType?: string;
-  mail: string;
+  mail: boolean | string;
   customerName: string;
   address: string;
   address1: string;
@@ -24,6 +24,9 @@ export type Customer = {
   contactNo: string;
   mobileNo: string;
   serviceTaxNo: string;
+  emailId2: string;
+  userId: string;
+  passwordSet?: boolean;
   emailId: string;
   additionalEmailIds: string[];
   gstVatNo: string;

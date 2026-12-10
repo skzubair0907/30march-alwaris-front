@@ -14,7 +14,7 @@ function isValidEmailList(input: string): boolean {
 
 export const customerSchema = z.object({
   customerTypeId: z.string().trim().default(""),
-  mail: z.string().trim().optional(),
+  mail: z.boolean().optional().default(false),
   customerName: z.string().trim().min(1, "Customer Name is required"),
   address: z.string().trim().min(1, "Address is required"),
   address1: z.string().trim().optional().default(""),
@@ -24,9 +24,12 @@ export const customerSchema = z.object({
   state: z.string().trim().min(1, "State is required"),
   pincode: z.string().trim().min(1, "Pincode is required"),
   contactPerson: z.string().trim().min(1, "Contact Person is required"),
-  contactNo: z.string().trim().min(1, "Contact No is required"),
+  contactNo: z.string().trim().optional().default(""),
   mobileNo: z.string().trim().optional().default(""),
   serviceTaxNo: z.string().trim().optional().default(""),
+  emailId2: z.union([z.literal(""), z.string().trim().email("Invalid Email ID")]).optional().default(""),
+  userId: z.string().trim().optional().default(""),
+  password: z.string().optional().default(""),
   emailId: z.string().trim().toLowerCase().email("Invalid Email ID"),
   additionalEmailIds: z
     .string()

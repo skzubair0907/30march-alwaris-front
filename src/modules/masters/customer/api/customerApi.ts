@@ -7,8 +7,8 @@ import type {
 
 type CustomerCreatePayload = Omit<
   Customer,
-  "id" | "code" | "customerType" | "createdAt" | "updatedAt"
->;
+  "id" | "code" | "customerType" | "customerTypeId" | "createdAt" | "updatedAt" | "passwordSet"
+> & { customerTypeId?: string; password?: string };
 
 const customerApi = createResourceApi<
   Customer,

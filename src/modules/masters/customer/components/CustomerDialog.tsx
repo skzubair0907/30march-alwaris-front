@@ -56,7 +56,7 @@ export function CustomerDialog({
   const defaults = useMemo<CustomerSchema>(
     () => ({
       customerTypeId: "",
-      mail: "",
+      mail: false,
       customerName: "",
       address: "",
       address1: "",
@@ -69,6 +69,9 @@ export function CustomerDialog({
       contactNo: "",
       mobileNo: "",
       serviceTaxNo: "",
+      emailId2: "",
+      userId: "",
+      password: "",
       emailId: "",
       additionalEmailIds: "",
       gstVatNo: "",
@@ -84,7 +87,7 @@ export function CustomerDialog({
       mode === "edit" && value
         ? {
             customerTypeId: value.customerTypeId,
-            mail: value.mail,
+            mail: value.mail === true || value.mail === "Y",
             customerName: value.customerName,
             address: value.address,
             address1: value.address1 || "",
@@ -97,6 +100,9 @@ export function CustomerDialog({
             contactNo: value.contactNo,
             mobileNo: value.mobileNo || "",
             serviceTaxNo: value.serviceTaxNo || "",
+            emailId2: value.emailId2 || value.additionalEmailIds?.[0] || "",
+            userId: value.userId || "",
+            password: "",
             emailId: value.emailId,
             additionalEmailIds: value.additionalEmailIds.join(", "),
             gstVatNo: value.gstVatNo,
@@ -128,8 +134,8 @@ export function CustomerDialog({
 
   async function onSubmit(values: CustomerSchema) {
     const payload = {
-      customerTypeId: values.customerTypeId,
-      mail: values.mail || "",
+      ...(values.customerTypeId ? { customerTypeId: values.customerTypeId } : {}),
+      mail: values.mail === true,
       customerName: values.customerName,
       address: values.address,
       address1: values.address1 || "",
@@ -142,6 +148,10 @@ export function CustomerDialog({
       contactNo: values.contactNo,
       mobileNo: values.mobileNo || "",
       serviceTaxNo: values.serviceTaxNo || "",
+      emailId2: values.emailId2 || "",
+      ...(consigneeMaster ? { mail: values.mail === true } : {}),
+      userId: values.userId || "",
+      ...(values.password ? { password: values.password } : {}),
       emailId: values.emailId,
       additionalEmailIds: parseAdditionalEmails(
         values.additionalEmailIds || "",
@@ -176,7 +186,33 @@ export function CustomerDialog({
       customDisableSubmit={isPending || !form.formState.isValid || (!partyMaster && !customerTypeId)}
       submitLabelCreate="Create Customer"
       submitLabelEdit="Save Changes"
-      renderBody={() => (
+      renderBody={() => partyMaster && !consigneeMaster ? (
+        <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Field label="Party Code"><Input value={mode === "edit" ? String(value?.code ?? "") : "System Generated"} disabled /></Field>
+          <Field label="Party Name" error={form.formState.errors.customerName?.message}><Input {...form.register("customerName")} placeholder="Enter Party Name" /></Field>
+          <Field label="Contact Person" error={form.formState.errors.contactPerson?.message}><Input {...form.register("contactPerson")} placeholder="Enter Contact Person" /></Field>
+          <Field label="Mobile No"><Input {...form.register("mobileNo")} placeholder="Enter Mobile No" /></Field>
+          <Field label="PAN No"><Input {...form.register("panNo")} placeholder="Enter PAN No" /></Field>
+          <Field label="City" error={form.formState.errors.city?.message}><Input {...form.register("city")} placeholder="Enter City" /></Field>
+          <Field label="Address" className="sm:col-span-2 lg:col-span-3" error={form.formState.errors.address?.message}><Input {...form.register("address")} placeholder="Enter Address" /></Field>
+          <Field label="Address #1"><Input {...form.register("address1")} placeholder="Enter Address #1" /></Field>
+          <Field label="Address #2"><Input {...form.register("address2")} placeholder="Enter Address #2" /></Field>
+          <Field label="Pincode" error={form.formState.errors.pincode?.message}><Input {...form.register("pincode")} placeholder="Enter Pincode" /></Field>
+          <Field label="State" error={form.formState.errors.state?.message}><Input {...form.register("state")} placeholder="Enter State" /></Field>
+          <Field label="Country" error={form.formState.errors.country?.message}><Input {...form.register("country")} placeholder="Enter Country" /></Field>
+          <Field label="Email ID 1" error={form.formState.errors.emailId?.message}><Input type="email" {...form.register("emailId")} placeholder="Enter Email ID 1" /></Field>
+          <Field label="Email ID 2" error={form.formState.errors.emailId2?.message}><Input type="email" {...form.register("emailId2")} placeholder="Enter Email ID 2" /></Field>
+          <Field label="User ID"><Input {...form.register("userId")} placeholder="Enter User ID" /></Field>
+          <Field label="Password"><Input type="password" autoComplete="new-password" {...form.register("password")} placeholder={mode === "edit" ? "Leave blank to keep current password" : "Enter Password"} /></Field>
+          <Field label="State Code"><Input {...form.register("stateCode")} placeholder="Enter State Code" /></Field>
+          <Field label="GST No."><Input {...form.register("gstVatNo")} placeholder="Enter GST No." /></Field>
+          <Field label="Mail">
+            <div className="flex h-9 items-center">
+              <Checkbox checked={mail === true} onCheckedChange={(checked) => form.setValue("mail", checked === true, { shouldDirty: true, shouldValidate: true })} />
+            </div>
+          </Field>
+        </div>
+      ) : (
         <div className="grid grid-cols-1 gap-4 py-4 md:grid-cols-12">
           {!partyMaster && <Field
             label="Customer Type"
@@ -225,9 +261,9 @@ export function CustomerDialog({
           >
             <div className="flex h-8 items-center">
               <Checkbox
-                checked={mail === "Y"}
+                checked={mail === true}
                 onCheckedChange={(checked) =>
-                  form.setValue("mail", checked === true ? "Y" : "", {
+                  form.setValue("mail", checked === true, {
                     shouldDirty: true,
                     shouldValidate: true,
                   })
@@ -246,7 +282,7 @@ export function CustomerDialog({
             <ResourceFormFields form={form} fields={CUSTOMER_LOCATION_FIELDS} />
           </div>
 
-          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS.map((field) => field.name === "contactNo" && partyMaster && !consigneeMaster ? { ...field, label: "Mobile No", placeholder: "Enter Mobile No" } : field)} />
+          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS.filter((field) => !(consigneeMaster && field.name === "additionalEmailIds")).map((field) => field.name === "contactNo" && partyMaster && !consigneeMaster ? { ...field, label: "Mobile No", placeholder: "Enter Mobile No" } : field)} />
           {consigneeMaster && <Field label="Mobile No"><Input {...form.register("mobileNo")} placeholder="Enter Mobile No" /></Field>}
 
           <div className="grid grid-cols-1 gap-4 md:col-span-5 md:grid-cols-2">
@@ -256,6 +292,11 @@ export function CustomerDialog({
             />
           </div>
           {consigneeMaster && <Field label="Service Tax No"><Input {...form.register("serviceTaxNo")} placeholder="Enter Service Tax No" /></Field>}
+          {consigneeMaster && <>
+            <Field label="Email ID 2" error={form.formState.errors.emailId2?.message}><Input type="email" {...form.register("emailId2")} placeholder="Enter Email ID 2" /></Field>
+            <Field label="User ID"><Input {...form.register("userId")} placeholder="Enter User ID" /></Field>
+            <Field label="Password"><Input type="password" autoComplete="new-password" {...form.register("password")} placeholder={mode === "edit" ? "Leave blank to keep current password" : "Enter Password"} /></Field>
+          </>}
         </div>
       )}
     />
