@@ -29,3 +29,8 @@ export async function getNextBookingReference() {
   );
   return res.data.data.generatedReference;
 }
+
+export async function getNextBookingDoNo() {
+  const res = await http.get<{ data: { doNo: string } }>("/bookings/next-do-no");
+  return res.data.data.doNo;
+}

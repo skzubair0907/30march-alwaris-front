@@ -10,6 +10,7 @@ import {
 import {
   useCreateBooking,
   useGenerateBookingReference,
+  useGenerateBookingDoNo,
   useUpdateBooking,
 } from "@/modules/booking/hooks/useBookings";
 import type {
@@ -118,6 +119,43 @@ function mapBookingToRow(
 ): SeaBookingRow {
   return {
     id: buildLocalRowId("ship"),
+    doNo: row.doNo || "",
+    gateOfPort: row.gateOfPort || "",
+    gateOfPortName: row.gateOfPortName,
+    lineCode: row.lineCode || "",
+    viaNo: row.viaNo || "",
+    rotationNo: row.rotationNo || "",
+    ita: toDateInput(row.ita),
+    cutOff: toDateInput(row.cutOff),
+    cutOffTime: row.cutOffTime || "",
+    docCut: toDateInput(row.docCut),
+    docCutTime: row.docCutTime || "",
+    siCut: toDateInput(row.siCut),
+    siCutTime: row.siCutTime || "",
+    loadlistCut: toDateInput(row.loadlistCut),
+    loadlistCutTime: row.loadlistCutTime || "",
+    carrier: row.carrier || "",
+    carrierName: row.carrierName,
+    freightPerContainer: row.freightPerContainer ?? 0,
+    thcPerContainer: row.thcPerContainer ?? 0,
+    weightPerContainer: row.weightPerContainer ?? 0,
+    class: row.class || "",
+    unNo: row.unNo || "",
+    depot: row.depot || "",
+    saCode: row.saCode || "",
+    shipId: row.shipId || "",
+    scnCode: row.scnCode || "",
+    shipmentStatus: row.shipmentStatus || "FCL",
+    noOfBl: row.noOfBl ?? 0,
+    portDoNo: row.portDoNo || "",
+    shipperName: row.shipperName || "",
+    feederVessel: row.feederVessel || "",
+    feederVoyage: row.feederVoyage || "",
+    feederEtd: toDateInput(row.feederEtd),
+    commodityDescription: row.commodityDescription || "",
+    salesDiscount: row.salesDiscount ?? 0,
+    containerLine: row.containerLine || "",
+    containerLineName: row.containerLineName,
     jobDate: toDateInput(booking.jobDate),
     rateAgreedBy: booking.rateAgreedBy ?? "",
     bookingParty: booking.bookingParty ?? "",
@@ -144,6 +182,7 @@ function mapBookingToRow(
     grossWeight: row.grossWeight,
     volume: row.volume,
     vessel: row.vessel ?? "",
+    vesselName: row.vesselName,
     voyage: row.voyage,
     etd: toDateInput(row.etd),
     eta: toDateInput(row.eta),
@@ -151,6 +190,32 @@ function mapBookingToRow(
     billingParty: booking.billingParty ?? "",
     hbl: row.hbl,
     remarks: row.remarks,
+    doValidity: toDateInput(booking.doValidity),
+    freeDayExportLineDetention: booking.freeDayExportLineDetention ?? 0,
+    freeDayImportLineDetention: booking.freeDayImportLineDetention ?? 0,
+    freeDayExportDemDetention: booking.freeDayExportDemDetention ?? 0,
+    freeDayImportDemDetention: booking.freeDayImportDemDetention ?? 0,
+    portnetRefNo: booking.portnetRefNo ?? "",
+    blPrefixLine: booking.blPrefixLine ?? "",
+    inlandFrom: booking.inlandFrom ?? "",
+    inlandFromAgent: booking.inlandFromAgent ?? "",
+    portOfLoadingAgent: booking.portOfLoadingAgent ?? "",
+    transshipment1: booking.transshipment1 ?? "",
+    transshipment1Agent: booking.transshipment1Agent ?? "",
+    transshipment2: booking.transshipment2 ?? "",
+    transshipment2Agent: booking.transshipment2Agent ?? "",
+    transshipment3: booking.transshipment3 ?? "",
+    transshipment3Agent: booking.transshipment3Agent ?? "",
+    portOfDestinationAgent: booking.portOfDestinationAgent ?? "",
+    inlandTo: booking.inlandTo ?? "",
+    inlandToAgent: booking.inlandToAgent ?? "",
+    deliveryAgent: booking.deliveryAgent ?? "",
+    deliveryAgentBranch: booking.deliveryAgentBranch ?? "",
+    paymode: booking.paymode ?? "Prepaid",
+    detentionTariff: booking.detentionTariff ?? "$",
+    nomination: booking.nomination ?? false,
+    statusRemarks: booking.statusRemarks ?? "",
+    srrMailBody: booking.srrMailBody ?? "",
   };
 }
 
@@ -182,6 +247,32 @@ function hydrateFromBooking(booking: SeaBooking) {
         orderReference: booking.orderReference,
         currency: booking.defaultCurrency as SeaBookingFormState["currency"],
         billingParty: booking.billingParty ?? "",
+        doValidity: toDateInput(booking.doValidity),
+        freeDayExportLineDetention: booking.freeDayExportLineDetention ?? 0,
+        freeDayImportLineDetention: booking.freeDayImportLineDetention ?? 0,
+        freeDayExportDemDetention: booking.freeDayExportDemDetention ?? 0,
+        freeDayImportDemDetention: booking.freeDayImportDemDetention ?? 0,
+        portnetRefNo: booking.portnetRefNo ?? "",
+        blPrefixLine: booking.blPrefixLine ?? "",
+        inlandFrom: booking.inlandFrom ?? "",
+        inlandFromAgent: booking.inlandFromAgent ?? "",
+        portOfLoadingAgent: booking.portOfLoadingAgent ?? "",
+        transshipment1: booking.transshipment1 ?? "",
+        transshipment1Agent: booking.transshipment1Agent ?? "",
+        transshipment2: booking.transshipment2 ?? "",
+        transshipment2Agent: booking.transshipment2Agent ?? "",
+        transshipment3: booking.transshipment3 ?? "",
+        transshipment3Agent: booking.transshipment3Agent ?? "",
+        portOfDestinationAgent: booking.portOfDestinationAgent ?? "",
+        inlandTo: booking.inlandTo ?? "",
+        inlandToAgent: booking.inlandToAgent ?? "",
+        deliveryAgent: booking.deliveryAgent ?? "",
+        deliveryAgentBranch: booking.deliveryAgentBranch ?? "",
+        paymode: booking.paymode ?? "Prepaid",
+        detentionTariff: booking.detentionTariff ?? "$",
+        nomination: booking.nomination ?? false,
+        statusRemarks: booking.statusRemarks ?? "",
+        srrMailBody: booking.srrMailBody ?? "",
       };
 
   const incomeRows =
@@ -209,23 +300,49 @@ export function buildBookingPayloadFromForm(args: {
 
   return {
     jobDate: form.jobDate,
-    rateAgreedBy: form.rateAgreedBy || undefined,
-    bookingParty: form.bookingParty || undefined,
-    kindAttention: form.kindAttention || undefined,
+    rateAgreedBy: form.rateAgreedBy || null,
+    bookingParty: form.bookingParty || null,
+    kindAttention: form.kindAttention || null,
     shipper: form.shipper,
     consignee: form.consignee,
     modeOfTransport: (form.modeOfTransport || "Sea") as SeaTransportMode,
     exportImport: (form.exportImport || "Export") as SeaExportImport,
-    portOfLoading: form.portOfLoading || undefined,
-    portOfDestination: form.portOfDestination || undefined,
-    line: form.line ? (form.line as SeaLine) : undefined,
+    portOfLoading: form.portOfLoading || null,
+    portOfDestination: form.portOfDestination || null,
+    line: form.line ? (form.line as SeaLine) : null,
     status: (form.status || "Pending") as SeaBookingStatus,
-    terms: form.terms || undefined,
-    lineOfBix: form.lineOfBix || undefined,
+    terms: form.terms || null,
+    lineOfBix: form.lineOfBix || null,
     mbl: form.mbl,
     orderReference: form.orderReference,
     defaultCurrency: (form.currency || "AED") as SeaCurrency,
-    billingParty: form.billingParty || undefined,
+    billingParty: form.billingParty || null,
+    doValidity: form.doValidity,
+    freeDayExportLineDetention: form.freeDayExportLineDetention,
+    freeDayImportLineDetention: form.freeDayImportLineDetention,
+    freeDayExportDemDetention: form.freeDayExportDemDetention,
+    freeDayImportDemDetention: form.freeDayImportDemDetention,
+    portnetRefNo: form.portnetRefNo,
+    blPrefixLine: form.blPrefixLine || null,
+    inlandFrom: form.inlandFrom || null,
+    inlandFromAgent: form.inlandFromAgent || null,
+    portOfLoadingAgent: form.portOfLoadingAgent || null,
+    transshipment1: form.transshipment1 || null,
+    transshipment1Agent: form.transshipment1Agent || null,
+    transshipment2: form.transshipment2 || null,
+    transshipment2Agent: form.transshipment2Agent || null,
+    transshipment3: form.transshipment3 || null,
+    transshipment3Agent: form.transshipment3Agent || null,
+    portOfDestinationAgent: form.portOfDestinationAgent || null,
+    inlandTo: form.inlandTo || null,
+    inlandToAgent: form.inlandToAgent || null,
+    deliveryAgent: form.deliveryAgent || null,
+    deliveryAgentBranch: form.deliveryAgentBranch || null,
+    paymode: form.paymode,
+    detentionTariff: form.detentionTariff,
+    nomination: form.nomination,
+    statusRemarks: form.statusRemarks,
+    srrMailBody: form.srrMailBody,
     shipmentDetails: shipmentPayload,
     incomeDetails: incomePayload,
     expenseDetails: expensePayload,
@@ -244,6 +361,7 @@ export function useSeaBookingForm({
   const createBookingMutation = useCreateBooking();
   const updateBookingMutation = useUpdateBooking();
   const generateReferenceMutation = useGenerateBookingReference();
+  const generateDoNoMutation = useGenerateBookingDoNo();
 
   const initialState =
     mode === "edit" && value
@@ -314,8 +432,49 @@ export function useSeaBookingForm({
   }
 
   function resetForm() {
-    setForm(getDefaultSeaBookingForm());
+    const defaults = getDefaultSeaBookingForm();
+    setForm((prev) => ({ ...prev,
+      generatedReference: defaults.generatedReference, doNo: defaults.doNo, containerNo: defaults.containerNo,
+      qty: defaults.qty, size: defaults.size, type: defaults.type, commodity: defaults.commodity,
+      netWeight: defaults.netWeight, grossWeight: defaults.grossWeight, volume: defaults.volume,
+      vessel: defaults.vessel, voyage: defaults.voyage, etd: defaults.etd, eta: defaults.eta,
+      hbl: defaults.hbl, remarks: defaults.remarks, ita: defaults.ita, gateOfPort: defaults.gateOfPort,
+      lineCode: defaults.lineCode, viaNo: defaults.viaNo, rotationNo: defaults.rotationNo,
+      cutOff: defaults.cutOff, cutOffTime: defaults.cutOffTime, docCut: defaults.docCut, docCutTime: defaults.docCutTime,
+      siCut: defaults.siCut, siCutTime: defaults.siCutTime, loadlistCut: defaults.loadlistCut, loadlistCutTime: defaults.loadlistCutTime,
+      carrier: defaults.carrier, freightPerContainer: defaults.freightPerContainer, thcPerContainer: defaults.thcPerContainer,
+      weightPerContainer: defaults.weightPerContainer, class: defaults.class, unNo: defaults.unNo, depot: defaults.depot,
+      saCode: defaults.saCode, shipId: defaults.shipId, scnCode: defaults.scnCode, shipmentStatus: defaults.shipmentStatus,
+      noOfBl: defaults.noOfBl, portDoNo: defaults.portDoNo, shipperName: defaults.shipperName, feederVessel: defaults.feederVessel,
+      feederVoyage: defaults.feederVoyage, feederEtd: defaults.feederEtd, commodityDescription: defaults.commodityDescription,
+      salesDiscount: defaults.salesDiscount, containerLine: defaults.containerLine,
+    }));
     setEditingId(null);
+  }
+
+  async function createNextDoNo() {
+    try {
+      updateField("doNo", await generateDoNoMutation.mutateAsync());
+    } catch (error) {
+      toast.error(getApiErrorMessage(error));
+    }
+  }
+
+  function startNewBooking() {
+    setForm(getDefaultSeaBookingForm());
+    setBookingRows([]);
+    setEditingId(null);
+    setInlineEditingId(null);
+    setInlineEditDraft(null);
+    setIncomeForm(getDefaultIncomeDetailForm());
+    setIncomeRows([]);
+    setIncomeInlineEditingId(null);
+    setIncomeInlineEditDraft(null);
+    setExpenseForm(getDefaultExpenseDetailForm());
+    setExpenseRows([]);
+    setExpenseInlineEditingId(null);
+    setExpenseInlineEditDraft(null);
+    setCalendarOpen({});
   }
 
   function onAddOrUpdateRecord() {
@@ -335,24 +494,12 @@ export function useSeaBookingForm({
         ? prev.map((x) => (x.id === editingId ? newRow : x))
         : [...prev, newRow],
     );
-    setForm((prev) => ({
-      ...prev,
-      generatedReference: "",
-      containerNo: "",
-      qty: 0,
-      size: "",
-      type: "",
-      commodity: "",
-      vessel: "",
-      etd: "",
-      eta: "",
-    }));
-    setEditingId(null);
+    resetForm();
   }
 
   function onEdit(row: SeaBookingRow) {
-    setInlineEditingId(row.id);
-    setInlineEditDraft({ ...row });
+    setForm((prev) => ({ ...prev, ...row }));
+    setEditingId(row.id);
   }
 
   function onInlineEditField<K extends keyof SeaBookingRow>(
@@ -388,6 +535,7 @@ export function useSeaBookingForm({
   }
 
   function onDelete(rowId: string) {
+    if (rowId === editingId) resetForm();
     if (rowId === inlineEditingId) {
       setInlineEditingId(null);
       setInlineEditDraft(null);
@@ -563,8 +711,43 @@ export function useSeaBookingForm({
     () =>
       bookingRows.map((row) => ({
         generatedReference: row.generatedReference,
+        doNo: row.doNo,
+        gateOfPort: row.gateOfPort || null,
+        lineCode: row.lineCode,
+        viaNo: row.viaNo,
+        rotationNo: row.rotationNo,
+        ita: row.ita,
+        cutOff: row.cutOff,
+        cutOffTime: row.cutOffTime,
+        docCut: row.docCut,
+        docCutTime: row.docCutTime,
+        siCut: row.siCut,
+        siCutTime: row.siCutTime,
+        loadlistCut: row.loadlistCut,
+        loadlistCutTime: row.loadlistCutTime,
+        carrier: row.carrier || null,
+        freightPerContainer: row.freightPerContainer,
+        thcPerContainer: row.thcPerContainer,
+        weightPerContainer: row.weightPerContainer,
+        class: row.class,
+        unNo: row.unNo,
+        depot: row.depot,
+        saCode: row.saCode,
+        shipId: row.shipId,
+        scnCode: row.scnCode,
+        shipmentStatus: row.shipmentStatus,
+        noOfBl: row.noOfBl,
+        portDoNo: row.portDoNo,
+        shipperName: row.shipperName,
+        feederVessel: row.feederVessel,
+        feederVoyage: row.feederVoyage,
+        feederEtd: row.feederEtd,
+        commodityDescription: row.commodityDescription,
+        salesDiscount: row.salesDiscount,
+        containerLine: row.containerLine || null,
         containerNo: row.containerNo,
         qty: row.qty,
+        currency: (row.currency || "AED") as "USD" | "AED",
         size: (row.size || "20") as "20" | "40" | "45",
         type: (row.type || "GP") as
           | "DC"
@@ -584,7 +767,7 @@ export function useSeaBookingForm({
         netWeight: row.netWeight,
         grossWeight: row.grossWeight,
         volume: row.volume,
-        vessel: row.vessel || undefined,
+        vessel: row.vessel || null,
         voyage: row.voyage,
         etd: row.etd,
         eta: row.eta,
@@ -675,13 +858,16 @@ export function useSeaBookingForm({
       calendarOpen,
       netAmountInAed,
       isGeneratingReference,
+      isGeneratingDoNo: generateDoNoMutation.isPending,
       isSubmitting,
     },
     actions: {
       setCalendarOpen,
       updateField,
       createNextReference,
+      createNextDoNo,
       resetForm,
+      startNewBooking,
       onAddOrUpdateRecord,
       onEdit,
       onInlineEditField,
