@@ -19,6 +19,7 @@ const ALL_CUSTOMER_TYPES = "__all__";
 
 export function CustomerListPage({ title = "Customer Details" }: { title?: string }) {
   const isPartyMaster = title === "Shipper Master" || title === "Consignee Master";
+  const isConsigneeMaster = title === "Consignee Master";
   const partyLabel = title === "Consignee Master" ? "Consignee" : "Party";
   const [selectedCustomerType, setSelectedCustomerType] = useState("");
 
@@ -122,7 +123,24 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
           ) : null}
         </>
       )}
-      columns={isPartyMaster ? [
+      columns={isConsigneeMaster ? [
+        { header: "Consignee Code", getValue: (item: Customer) => item.code, valueClassName: "font-mono" },
+        { header: "Consignee Name", getValue: (item: Customer) => item.customerName, valueClassName: "font-medium" },
+        { header: "Contact Person", getValue: (item: Customer) => item.contactPerson },
+        { header: "Contact NO", getValue: (item: Customer) => item.contactNo },
+        { header: "Mobile NO", getValue: (item: Customer) => item.mobileNo || "" },
+        { header: "Pan No", getValue: (item: Customer) => item.panNo || "" },
+        { header: "Service Tax No", getValue: (item: Customer) => item.serviceTaxNo || "" },
+        { header: "Address", getValue: (item: Customer) => item.address || "" },
+        { header: "Address #1", getValue: (item: Customer) => item.address1 || "" },
+        { header: "Address #2", getValue: (item: Customer) => item.address2 || "" },
+        { header: "City", getValue: (item: Customer) => item.city },
+        { header: "Pincode", getValue: (item: Customer) => item.pincode },
+        { header: "State", getValue: (item: Customer) => item.state },
+        { header: "Country", getValue: (item: Customer) => item.country },
+        { header: "Email ID 1", getValue: (item: Customer) => item.emailId },
+        { header: "Email ID 2", getValue: (item: Customer) => item.additionalEmailIds?.join(", ") || "" },
+      ] : isPartyMaster ? [
         { header: "Party Code", getValue: (item: Customer) => item.code, valueClassName: "font-mono" },
         { header: "Party Name", getValue: (item: Customer) => item.customerName, valueClassName: "font-medium" },
         { header: "Contact Person", getValue: (item: Customer) => item.contactPerson },
@@ -213,6 +231,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
           customerTypes={customerTypes}
           onSuccess={onSuccess}
           partyMaster={isPartyMaster}
+          consigneeMaster={isConsigneeMaster}
         />
       )}
     />

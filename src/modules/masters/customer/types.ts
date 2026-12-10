@@ -14,12 +14,16 @@ export type Customer = {
   mail: string;
   customerName: string;
   address: string;
+  address1: string;
+  address2: string;
   city: string;
   country: string;
   state: string;
   pincode: string;
   contactPerson: string;
   contactNo: string;
+  mobileNo: string;
+  serviceTaxNo: string;
   emailId: string;
   additionalEmailIds: string[];
   gstVatNo: string;

@@ -36,6 +36,7 @@ interface CustomerDialogProps {
   value?: Customer | null;
   onSuccess?: () => void;
   partyMaster?: boolean;
+  consigneeMaster?: boolean;
 }
 
 export function CustomerDialog({
@@ -46,6 +47,7 @@ export function CustomerDialog({
   value,
   onSuccess,
   partyMaster = false,
+  consigneeMaster = false,
 }: CustomerDialogProps) {
   const createMutation = useCreateCustomer();
   const updateMutation = useUpdateCustomer();
@@ -57,12 +59,16 @@ export function CustomerDialog({
       mail: "",
       customerName: "",
       address: "",
+      address1: "",
+      address2: "",
       city: "",
       country: "",
       state: "",
       pincode: "",
       contactPerson: "",
       contactNo: "",
+      mobileNo: "",
+      serviceTaxNo: "",
       emailId: "",
       additionalEmailIds: "",
       gstVatNo: "",
@@ -81,12 +87,16 @@ export function CustomerDialog({
             mail: value.mail,
             customerName: value.customerName,
             address: value.address,
+            address1: value.address1 || "",
+            address2: value.address2 || "",
             city: value.city,
             country: value.country,
             state: value.state,
             pincode: value.pincode,
             contactPerson: value.contactPerson,
             contactNo: value.contactNo,
+            mobileNo: value.mobileNo || "",
+            serviceTaxNo: value.serviceTaxNo || "",
             emailId: value.emailId,
             additionalEmailIds: value.additionalEmailIds.join(", "),
             gstVatNo: value.gstVatNo,
@@ -122,12 +132,16 @@ export function CustomerDialog({
       mail: values.mail || "",
       customerName: values.customerName,
       address: values.address,
+      address1: values.address1 || "",
+      address2: values.address2 || "",
       city: values.city,
       country: values.country,
       state: values.state,
       pincode: values.pincode,
       contactPerson: values.contactPerson,
       contactNo: values.contactNo,
+      mobileNo: values.mobileNo || "",
+      serviceTaxNo: values.serviceTaxNo || "",
       emailId: values.emailId,
       additionalEmailIds: parseAdditionalEmails(
         values.additionalEmailIds || "",
@@ -222,13 +236,18 @@ export function CustomerDialog({
             </div>
           </Field>
 
-          <ResourceFormFields form={form} fields={CUSTOMER_MAIN_FIELDS.map((field) => field.name === "customerName" && partyMaster ? { ...field, label: "Party Name", placeholder: "Enter Party Name" } : field)} />
+          <ResourceFormFields form={form} fields={CUSTOMER_MAIN_FIELDS.map((field) => field.name === "customerName" && partyMaster ? { ...field, label: consigneeMaster ? "Consignee Name" : "Party Name", placeholder: `Enter ${consigneeMaster ? "Consignee" : "Party"} Name` } : field)} />
 
           <div className="grid grid-cols-1 gap-4 md:col-span-5 md:grid-cols-2">
+            {consigneeMaster && <>
+              <Field label="Address #1"><Input {...form.register("address1")} placeholder="Enter Address #1" /></Field>
+              <Field label="Address #2"><Input {...form.register("address2")} placeholder="Enter Address #2" /></Field>
+            </>}
             <ResourceFormFields form={form} fields={CUSTOMER_LOCATION_FIELDS} />
           </div>
 
-          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS.map((field) => field.name === "contactNo" && partyMaster ? { ...field, label: "Mobile No", placeholder: "Enter Mobile No" } : field)} />
+          <ResourceFormFields form={form} fields={CUSTOMER_CONTACT_FIELDS.map((field) => field.name === "contactNo" && partyMaster && !consigneeMaster ? { ...field, label: "Mobile No", placeholder: "Enter Mobile No" } : field)} />
+          {consigneeMaster && <Field label="Mobile No"><Input {...form.register("mobileNo")} placeholder="Enter Mobile No" /></Field>}
 
           <div className="grid grid-cols-1 gap-4 md:col-span-5 md:grid-cols-2">
             <ResourceFormFields
@@ -236,6 +255,7 @@ export function CustomerDialog({
               fields={CUSTOMER_FINANCIAL_FIELDS}
             />
           </div>
+          {consigneeMaster && <Field label="Service Tax No"><Input {...form.register("serviceTaxNo")} placeholder="Enter Service Tax No" /></Field>}
         </div>
       )}
     />

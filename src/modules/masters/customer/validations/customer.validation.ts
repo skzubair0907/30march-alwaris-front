@@ -17,12 +17,16 @@ export const customerSchema = z.object({
   mail: z.string().trim().optional(),
   customerName: z.string().trim().min(1, "Customer Name is required"),
   address: z.string().trim().min(1, "Address is required"),
+  address1: z.string().trim().optional().default(""),
+  address2: z.string().trim().optional().default(""),
   city: z.string().trim().min(1, "City is required"),
   country: z.string().trim().min(1, "Country is required"),
   state: z.string().trim().min(1, "State is required"),
   pincode: z.string().trim().min(1, "Pincode is required"),
   contactPerson: z.string().trim().min(1, "Contact Person is required"),
   contactNo: z.string().trim().min(1, "Contact No is required"),
+  mobileNo: z.string().trim().optional().default(""),
+  serviceTaxNo: z.string().trim().optional().default(""),
   emailId: z.string().trim().toLowerCase().email("Invalid Email ID"),
   additionalEmailIds: z
     .string()
