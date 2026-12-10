@@ -302,7 +302,11 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
               <div className="space-y-3 md:col-span-1">
                 <Button type="button" className="w-full bg-green-600 text-white hover:bg-green-700">EDIT</Button>
                 <Field label="Booking Status">
-                  <Input defaultValue="Done" />
+                  <select defaultValue="Done" className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+                    <option value="Done">Done</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
                 </Field>
                 <Field label="Status Remarks">
                   <textarea rows={5} className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" />
