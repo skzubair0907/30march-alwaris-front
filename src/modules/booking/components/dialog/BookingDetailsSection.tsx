@@ -11,6 +11,8 @@ import type { LineOfBix } from "@/modules/masters/line-of-bix/types";
 interface Props {
   form: SeaBookingFormState;
   bookingNo?: number;
+  canEditBookingNo?: boolean;
+  onBookingNoChange?: (value: string) => void;
   employees: Employee[];
   customers: Customer[];
   ports: Port[];
@@ -19,7 +21,7 @@ interface Props {
   updateField: <K extends keyof SeaBookingFormState>(key: K, value: SeaBookingFormState[K] | null) => void;
 }
 
-export function BookingDetailsSection({ form, bookingNo, employees, customers, ports, vendorAgents, lineOfBix, updateField }: Props) {
+export function BookingDetailsSection({ form, bookingNo, canEditBookingNo = false, onBookingNoChange, employees, customers, ports, vendorAgents, lineOfBix, updateField }: Props) {
   const text = (key: keyof SeaBookingFormState, label: string, type: "text" | "number" | "date" = "text", extra = "") => (
     <Field key={String(key)} label={label} className={extra}>
       <Input type={type} min={type === "number" ? 0 : undefined} value={form[key] as string | number} onChange={(e) => updateField(key, (type === "number" ? Number(e.target.value || 0) : e.target.value) as never)} />
@@ -50,7 +52,7 @@ export function BookingDetailsSection({ form, bookingNo, employees, customers, p
   return <section className="min-w-0 space-y-3 rounded-lg border border-border bg-background p-3">
     <h3 className="text-sm font-semibold">Booking Details</h3>
     <div className="grid min-w-0 grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 [&>*]:min-w-0">
-      <Field label="Booking No." className="xl:col-span-2"><Input value={bookingNo == null ? "" : String(bookingNo)} readOnly /></Field>
+      <Field label="Booking No." className="xl:col-span-2"><Input type="number" min={1} step={1} placeholder="Enter booking number" value={bookingNo == null ? "" : String(bookingNo)} readOnly={!canEditBookingNo} onChange={(e) => onBookingNoChange?.(e.target.value)} /></Field>
       <Field label="Booking Date" className="xl:col-span-2"><Input type="date" value={form.jobDate} onChange={(e) => updateField("jobDate", e.target.value)} /></Field>
       {pick("Rate Agreed By", "rateAgreedBy", employeeOptions, "Select employee", "xl:col-span-2")}
       {pick("Booking Party", "bookingParty", customerOptions, "Select customer", "xl:col-span-2")}

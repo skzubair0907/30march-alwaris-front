@@ -495,6 +495,10 @@ export function useSeaBookingForm({
     }
   }
 
+  function updateBookingNo(value: string) {
+    setBookingNo(value === "" ? null : Number(value));
+  }
+
   function onAddOrUpdateRecord() {
     const parsed = seaBookingRowSchema.safeParse(form);
     if (!parsed.success) {
@@ -887,6 +891,7 @@ export function useSeaBookingForm({
     actions: {
       setCalendarOpen,
       updateField,
+      updateBookingNo,
       createNextReference,
       createNextDoNo,
       resetForm,

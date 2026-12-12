@@ -191,6 +191,8 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
           ) : <BookingDetailsSection
             form={state.form}
             bookingNo={state.bookingNo ?? value?.jobNo}
+            canEditBookingNo={mode === "create"}
+            onBookingNoChange={actions.updateBookingNo}
             employees={employees}
             customers={customers}
             ports={ports}
