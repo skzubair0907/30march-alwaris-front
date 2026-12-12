@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ResourceDialog } from "@/modules/common/shared-crud/ResourceDialog";
@@ -55,6 +55,11 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const { state, actions } = useSeaBookingForm({ mode, value, onSuccess });
   const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
   const [searchValue, setSearchValue] = useState("");
+  const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
+
+  useEffect(() => {
+    if (open) setIsBottomSectionEditable(false);
+  }, [open, mode, value?.id]);
 
   function renderDateField(
     key: keyof SeaBookingFormState,
@@ -201,9 +206,13 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             onDelete={actions.onDelete}
           />}
 
-          {activeTab === "booking" && <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 md:grid-cols-3">
-            <div className="space-y-3"><Field label="Booking Status"><select value={state.form.status} onChange={(e) => actions.updateField("status", e.target.value as SeaBookingFormState["status"])} className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="Done">Done</option><option value="Pending">Pending</option><option value="Cancel">Cancelled</option></select></Field><Field label="Status Remarks"><textarea value={state.form.statusRemarks} onChange={(e) => actions.updateField("statusRemarks", e.target.value)} rows={5} className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" /></Field></div>
-            <Field label="SRR Mail Body" className="md:col-span-2"><textarea value={state.form.srrMailBody} onChange={(e) => actions.updateField("srrMailBody", e.target.value)} rows={8} className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" /></Field>
+          {activeTab === "booking" && <div className="grid min-w-0 grid-cols-1 gap-4 border-t border-border pt-2 md:grid-cols-3">
+            <div className="min-w-0 space-y-2">
+              <Button type="button" onClick={() => setIsBottomSectionEditable(true)} disabled={isBottomSectionEditable} className="h-8 w-1/2 rounded-sm bg-green-600 text-white hover:bg-green-700 disabled:opacity-70">EDIT</Button>
+              <Field label="Booking Status"><select disabled={!isBottomSectionEditable} value={state.form.status} onChange={(e) => actions.updateField("status", e.target.value as SeaBookingFormState["status"])} className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"><option value="Done">Done</option><option value="Pending">Pending</option><option value="Cancel">Cancelled</option></select></Field>
+              <Field label="Status Remarks"><textarea disabled={!isBottomSectionEditable} value={state.form.statusRemarks} onChange={(e) => actions.updateField("statusRemarks", e.target.value)} rows={5} className="min-h-24 w-full resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60" /></Field>
+            </div>
+            <Field label="SRR Mail Body" className="min-w-0 md:col-span-2 md:pt-8"><textarea disabled={!isBottomSectionEditable} value={state.form.srrMailBody} onChange={(e) => actions.updateField("srrMailBody", e.target.value)} rows={8} className="min-h-36 w-full resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60" /></Field>
           </div>}
 
         </div>
