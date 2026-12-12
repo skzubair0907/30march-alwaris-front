@@ -37,6 +37,7 @@ interface CustomerDialogProps {
   onSuccess?: () => void;
   partyMaster?: boolean;
   consigneeMaster?: boolean;
+  masterCustomerTypeId?: string;
 }
 
 export function CustomerDialog({
@@ -48,6 +49,7 @@ export function CustomerDialog({
   onSuccess,
   partyMaster = false,
   consigneeMaster = false,
+  masterCustomerTypeId,
 }: CustomerDialogProps) {
   const createMutation = useCreateCustomer();
   const updateMutation = useUpdateCustomer();
@@ -134,7 +136,7 @@ export function CustomerDialog({
 
   async function onSubmit(values: CustomerSchema) {
     const payload = {
-      ...(values.customerTypeId ? { customerTypeId: values.customerTypeId } : {}),
+      ...((masterCustomerTypeId || values.customerTypeId) ? { customerTypeId: masterCustomerTypeId || values.customerTypeId } : {}),
       mail: values.mail === true,
       customerName: values.customerName,
       address: values.address,
@@ -183,7 +185,7 @@ export function CustomerDialog({
         await form.handleSubmit(onSubmit)();
       }}
       customIsPending={isPending}
-      customDisableSubmit={isPending || !form.formState.isValid || (!partyMaster && !customerTypeId)}
+      customDisableSubmit={isPending || !form.formState.isValid || (partyMaster ? !masterCustomerTypeId : !customerTypeId)}
       submitLabelCreate={consigneeMaster ? "Create Consignee" : partyMaster ? "Create Shipper" : "Create Customer"}
       submitLabelEdit="Save Changes"
       renderBody={() => consigneeMaster ? (

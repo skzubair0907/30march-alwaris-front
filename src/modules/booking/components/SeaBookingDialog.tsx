@@ -20,6 +20,9 @@ import { BookingDetailsSection } from "@/modules/booking/components/dialog/Booki
 import { Field } from "@/modules/booking/components/dialog/Field";
 import { ShipmentSection } from "@/modules/booking/components/dialog/ShipmentSection";
 import { useSeaBookingForm } from "@/modules/booking/hooks/useSeaBookingForm";
+import { useSendBookingMail } from "@/modules/booking/hooks/useBookings";
+import { getApiErrorMessage } from "@/shared/api/http";
+import { toast } from "@/shared/lib/toast";
 
 interface SeaBookingDialogProps {
   open: boolean;
@@ -53,6 +56,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   } = props;
 
   const { state, actions } = useSeaBookingForm({ mode, value, onSuccess });
+  const sendMailMutation = useSendBookingMail();
   const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
   const [searchValue, setSearchValue] = useState("");
   const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
@@ -184,7 +188,22 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 <Button type="button" variant="secondary">Print</Button>
                 <Button type="button" variant="secondary">PDF</Button>
                 <Button type="button" variant="secondary">Excel</Button>
-                <Button type="button" variant="secondary">Mail</Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={!value?.id || sendMailMutation.isPending}
+                  onClick={async () => {
+                    if (!value?.id) return;
+                    try {
+                      const result = await sendMailMutation.mutateAsync(value.id);
+                      toast.success(`Email sent to ${result.recipientCount} saved address${result.recipientCount === 1 ? "" : "es"}`);
+                    } catch (error) {
+                      toast.error(getApiErrorMessage(error));
+                    }
+                  }}
+                >
+                  {sendMailMutation.isPending ? "Sending..." : "Mail"}
+                </Button>
               </div>
               <div className="min-h-[300px] rounded-md border border-border" />
             </div>

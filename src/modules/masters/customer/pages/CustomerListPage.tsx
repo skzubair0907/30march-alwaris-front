@@ -33,6 +33,10 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
   const customerTypesRes = useCustomerTypes(customerTypeQuery);
   const customerTypes = customerTypesRes.data?.items ?? [];
 
+  const masterCustomerType = isPartyMaster
+    ? customerTypes.find((type) => type.customerType.trim().toLowerCase() === (isConsigneeMaster ? "consignee" : "shipper"))
+    : undefined;
+
   const selectedCustomerTypeLabel = customerTypes.find(
     (t) => t.id === selectedCustomerType,
   )?.customerType;
@@ -57,10 +61,10 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
       deleteConfirmText="Delete this customer?"
       defaultSortBy="createdAt"
       hideIdColumn
-      disableCreate={!isPartyMaster && customerTypes.length === 0}
+      disableCreate={isPartyMaster ? !masterCustomerType : customerTypes.length === 0}
       buildQuery={({ search }) => ({
         search: search.trim() || undefined,
-        customerTypeId: selectedCustomerType || undefined,
+        customerTypeId: isPartyMaster ? (masterCustomerType?.id ?? "000000000000000000000000") : selectedCustomerType || undefined,
         page: 1,
         limit: 50,
         sortBy: "createdAt",
@@ -119,6 +123,11 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
               {customerTypesRes.error instanceof Error
                 ? customerTypesRes.error.message
                 : "Failed to load customer types"}
+            </div>
+          ) : null}
+          {isPartyMaster && !customerTypesRes.isLoading && !customerTypesRes.error && !masterCustomerType ? (
+            <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              Add an exact “{isConsigneeMaster ? "Consignee" : "Shipper"}” customer type in Customer Types to use this master.
             </div>
           ) : null}
         </>
@@ -237,6 +246,7 @@ export function CustomerListPage({ title = "Customer Details" }: { title?: strin
           onSuccess={onSuccess}
           partyMaster={isPartyMaster}
           consigneeMaster={isConsigneeMaster}
+          masterCustomerTypeId={masterCustomerType?.id}
         />
       )}
     />

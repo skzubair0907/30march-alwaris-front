@@ -23,6 +23,13 @@ export const updateBooking = (
 ) => bookingApi.update(id, payload);
 export const deleteBooking = (id: string) => bookingApi.remove(id);
 
+export async function sendBookingMail(id: string) {
+  const res = await http.post<{
+    data: { status: "sent"; recipientCount: number };
+  }>(`/bookings/${id}/send-mail`);
+  return res.data.data;
+}
+
 export async function getNextBookingReference() {
   const res = await http.get<{ data: { generatedReference: string } }>(
     "/bookings/next-reference",

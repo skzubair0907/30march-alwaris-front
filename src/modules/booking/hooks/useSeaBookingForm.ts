@@ -850,11 +850,18 @@ export function useSeaBookingForm({
         });
         toast.success("Sea booking updated successfully");
       } else {
-        await createBookingMutation.mutateAsync({
+        const created = await createBookingMutation.mutateAsync({
           ...bookingPayload,
           ...(bookingNo != null ? { reservedJobNo: bookingNo } : {}),
         });
-        toast.success("Sea booking created successfully");
+        const emailDelivery = (created as SeaBooking).emailDelivery;
+        if (emailDelivery?.status === "sent") {
+          toast.success("Sea booking created and email sent successfully");
+        } else if (["failed", "not_configured"].includes(emailDelivery?.status || "")) {
+          toast.error(`Sea booking created, but email was not sent. ${emailDelivery?.reason || "Check email settings."}`);
+        } else {
+          toast.success("Sea booking created successfully");
+        }
       }
       onSuccess?.();
     } catch (error) {

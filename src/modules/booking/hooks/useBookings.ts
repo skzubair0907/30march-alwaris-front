@@ -8,6 +8,7 @@ import {
   getNextBookingReference,
   getNextBookingJobNo,
   getNextBookingDoNo,
+  sendBookingMail,
 } from "@/modules/booking/api/bookingApi";
 import type {
   SeaBookingPayload,
@@ -30,6 +31,10 @@ export const useBookings = bookingCrud.useList;
 export const useCreateBooking = bookingCrud.useCreate;
 export const useUpdateBooking = bookingCrud.useUpdate;
 export const useDeleteBooking = bookingCrud.useDelete;
+
+export function useSendBookingMail() {
+  return useMutation({ mutationFn: sendBookingMail });
+}
 
 export function useGenerateBookingReference() {
   return useMutation({ mutationFn: getNextBookingReference });

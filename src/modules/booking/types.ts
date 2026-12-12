@@ -124,6 +124,11 @@ export type SeaBookingRecord = {
 export type SeaBooking = {
   id: string;
   jobNo: number;
+  emailDelivery?: {
+    status: "sent" | "skipped" | "not_configured" | "failed";
+    recipientCount?: number;
+    reason?: string;
+  };
   jobDate: string;
   rateAgreedBy?: string;
   rateAgreedByName?: string;
