@@ -9,6 +9,7 @@ import {
 } from "@/modules/booking/validations/seaBooking.validation";
 import {
   useCreateBooking,
+  useGenerateBookingJobNo,
   useGenerateBookingReference,
   useGenerateBookingDoNo,
   useUpdateBooking,
@@ -360,6 +361,7 @@ export function useSeaBookingForm({
 }) {
   const createBookingMutation = useCreateBooking();
   const updateBookingMutation = useUpdateBooking();
+  const generateJobNoMutation = useGenerateBookingJobNo();
   const generateReferenceMutation = useGenerateBookingReference();
   const generateDoNoMutation = useGenerateBookingDoNo();
 
@@ -375,6 +377,9 @@ export function useSeaBookingForm({
 
   const [form, setForm] = useState<SeaBookingFormState>(
     () => initialState.form,
+  );
+  const [bookingNo, setBookingNo] = useState<number | null>(
+    () => (mode === "edit" ? value?.jobNo ?? null : null),
   );
   const [bookingRows, setBookingRows] = useState<SeaBookingRow[]>(
     () => initialState.shipmentRows,
@@ -460,8 +465,16 @@ export function useSeaBookingForm({
     }
   }
 
-  function startNewBooking() {
-    setForm(getDefaultSeaBookingForm());
+  async function startNewBooking(defaultPorts?: {
+    portOfLoading: string;
+    portOfDestination: string;
+  }) {
+    setBookingNo(null);
+    setForm({
+      ...getDefaultSeaBookingForm(),
+      portOfLoading: defaultPorts?.portOfLoading ?? "",
+      portOfDestination: defaultPorts?.portOfDestination ?? "",
+    });
     setBookingRows([]);
     setEditingId(null);
     setInlineEditingId(null);
@@ -475,6 +488,11 @@ export function useSeaBookingForm({
     setExpenseInlineEditingId(null);
     setExpenseInlineEditDraft(null);
     setCalendarOpen({});
+    try {
+      setBookingNo(await generateJobNoMutation.mutateAsync());
+    } catch (error) {
+      toast.error(getApiErrorMessage(error));
+    }
   }
 
   function onAddOrUpdateRecord() {
@@ -828,7 +846,10 @@ export function useSeaBookingForm({
         });
         toast.success("Sea booking updated successfully");
       } else {
-        await createBookingMutation.mutateAsync(bookingPayload);
+        await createBookingMutation.mutateAsync({
+          ...bookingPayload,
+          ...(bookingNo != null ? { reservedJobNo: bookingNo } : {}),
+        });
         toast.success("Sea booking created successfully");
       }
       onSuccess?.();
@@ -841,6 +862,7 @@ export function useSeaBookingForm({
   return {
     state: {
       form,
+      bookingNo,
       bookingRows,
       editingId,
       inlineEditingId,
@@ -858,6 +880,7 @@ export function useSeaBookingForm({
       calendarOpen,
       netAmountInAed,
       isGeneratingReference,
+      isGeneratingBookingNo: generateJobNoMutation.isPending,
       isGeneratingDoNo: generateDoNoMutation.isPending,
       isSubmitting,
     },

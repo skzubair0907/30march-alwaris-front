@@ -6,6 +6,7 @@ import {
   updateBooking,
   deleteBooking,
   getNextBookingReference,
+  getNextBookingJobNo,
   getNextBookingDoNo,
 } from "@/modules/booking/api/bookingApi";
 import type {
@@ -32,6 +33,10 @@ export const useDeleteBooking = bookingCrud.useDelete;
 
 export function useGenerateBookingReference() {
   return useMutation({ mutationFn: getNextBookingReference });
+}
+
+export function useGenerateBookingJobNo() {
+  return useMutation({ mutationFn: getNextBookingJobNo });
 }
 
 export function useGenerateBookingDoNo() {

@@ -227,6 +227,7 @@ export type SeaBookingListResult = {
 };
 
 export type SeaBookingPayload = {
+  reservedJobNo?: number;
   jobDate: string;
   rateAgreedBy?: string | null;
   bookingParty?: string | null;

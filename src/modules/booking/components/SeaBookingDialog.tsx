@@ -61,6 +61,15 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
     if (open) setIsBottomSectionEditable(false);
   }, [open, mode, value?.id]);
 
+  function findMasterPortId(name: string) {
+    const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return ports.find(
+      (port) =>
+        port.portName.toLowerCase().replace(/[^a-z0-9]/g, "") ===
+        normalizedName,
+    )?.id ?? "";
+  }
+
   function renderDateField(
     key: keyof SeaBookingFormState,
     label: string,
@@ -146,13 +155,17 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             <div>
               <Button
                 type="button"
+                disabled={state.isGeneratingBookingNo}
                 onClick={() => {
-                  actions.startNewBooking();
+                  void actions.startNewBooking({
+                    portOfLoading: findMasterPortId("SALALAH"),
+                    portOfDestination: findMasterPortId("ABU DHABI PORT"),
+                  });
                   setActiveTab("booking");
                 }}
                 className="rounded-sm bg-[#337ab7] px-6 text-white hover:bg-[#286090]"
               >
-                ADD NEW BOOKING
+                {state.isGeneratingBookingNo ? "GENERATING BOOKING NO..." : "ADD NEW BOOKING"}
               </Button>
             </div>
           )}
@@ -177,7 +190,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             </div>
           ) : <BookingDetailsSection
             form={state.form}
-            bookingNo={value?.jobNo}
+            bookingNo={state.bookingNo ?? value?.jobNo}
             employees={employees}
             customers={customers}
             ports={ports}
