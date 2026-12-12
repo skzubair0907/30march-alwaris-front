@@ -38,6 +38,7 @@ export function BookingDetailsSection({ form, bookingNo, employees, customers, p
   const employeeOptions = employees.map((x) => ({ id: x.id, label: x.employeeName }));
   const customerOptions = customers.map((x) => ({ id: x.id, label: x.customerName }));
   const lineOptions = lineOfBix.map((x) => ({ id: x.id, label: x.lineOfBix }));
+  const paymodeOptions = [...new Set(["Prepaid", "Collect", form.paymode].filter(Boolean))];
   const route = (label: string, key: keyof SeaBookingFormState, agentKey: keyof SeaBookingFormState, port: boolean) => (
     <div key={String(key)} className="contents">
       {port ? pick(label, key, portOptions, "Select port", "xl:col-span-4") : text(key, label, "text", "xl:col-span-4")}
@@ -69,7 +70,7 @@ export function BookingDetailsSection({ form, bookingNo, employees, customers, p
       {route("Inland To", "inlandTo", "inlandToAgent", true)}
       {pick("Delivery Agent", "deliveryAgent", agentOptions, "Select agent", "xl:col-span-4")}
       {pick("BR/AGENT", "deliveryAgentBranch", agentOptions, "Select agent", "xl:col-span-2")}
-      {text("paymode", "Paymode", "text", "xl:col-span-2")}
+      <Field label="Paymode" className="xl:col-span-2"><select value={form.paymode} onChange={(e) => updateField("paymode", e.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm"><option value="" disabled>Select paymode</option>{paymodeOptions.map((option) => <option key={option} value={option}>{option}</option>)}</select></Field>
       {text("detentionTariff", "Detention Tariff", "text", "xl:col-span-2")}
       <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={form.nomination} onChange={(e) => updateField("nomination", e.target.checked)} /> NOMINATION</label>
     </div>
