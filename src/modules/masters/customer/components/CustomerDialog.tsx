@@ -224,7 +224,6 @@ export function CustomerDialog({
           <Field label="Service Tax No"><Input {...form.register("serviceTaxNo")} placeholder="Enter Service Tax No" /></Field>
           <Field label="User ID"><Input {...form.register("userId")} placeholder="Enter User ID" /></Field>
           <Field label="Password"><Input type="password" autoComplete="new-password" {...form.register("password")} placeholder={mode === "edit" ? "Leave blank to keep current password" : "Enter Password"} /></Field>
-          <Field label="Credit Days"><Input type="number" min={0} {...form.register("creditDays", { valueAsNumber: true })} /></Field>
         </div>
       ) : partyMaster ? (
         <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 lg:grid-cols-3">
