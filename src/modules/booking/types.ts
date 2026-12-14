@@ -136,6 +136,7 @@ export type SeaBooking = {
   bookingPartyName?: string;
   kindAttention?: string;
   kindAttentionName?: string;
+  attention?: string;
   shipper: string;
   consignee: string;
   modeOfTransport: SeaTransportMode;
@@ -237,6 +238,7 @@ export type SeaBookingPayload = {
   rateAgreedBy?: string | null;
   bookingParty?: string | null;
   kindAttention?: string | null;
+  attention?: string;
   shipper: string;
   consignee: string;
   modeOfTransport: SeaTransportMode;
@@ -287,6 +289,7 @@ export type SeaBookingFormState = {
   rateAgreedBy: string;
   bookingParty: string;
   kindAttention: string;
+  attention: string;
   shipper: string;
   consignee: string;
   modeOfTransport: SeaTransportMode | "";

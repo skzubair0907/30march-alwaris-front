@@ -34,6 +34,7 @@ export function getDefaultSeaBookingForm(): SeaBookingFormState {
     rateAgreedBy: "",
     bookingParty: "",
     kindAttention: "",
+    attention: "",
     shipper: "",
     consignee: "",
     modeOfTransport: "Sea",

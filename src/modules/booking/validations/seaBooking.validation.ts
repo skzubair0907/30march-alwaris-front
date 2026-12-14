@@ -5,6 +5,7 @@ export const seaBookingRowSchema = z.object({
   rateAgreedBy: z.string().trim(),
   bookingParty: z.string().trim(),
   kindAttention: z.string().trim(),
+  attention: z.string().trim(),
   shipper: z.string().trim(),
   consignee: z.string().trim(),
   modeOfTransport: z.enum(["Air", "Sea", "Road"]),

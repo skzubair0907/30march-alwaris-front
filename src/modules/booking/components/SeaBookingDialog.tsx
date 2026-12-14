@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ResourceDialog } from "@/modules/common/shared-crud/ResourceDialog";
@@ -20,7 +20,7 @@ import { BookingDetailsSection } from "@/modules/booking/components/dialog/Booki
 import { Field } from "@/modules/booking/components/dialog/Field";
 import { ShipmentSection } from "@/modules/booking/components/dialog/ShipmentSection";
 import { useSeaBookingForm } from "@/modules/booking/hooks/useSeaBookingForm";
-import { useSendBookingMail } from "@/modules/booking/hooks/useBookings";
+import { useBookings, useSendBookingMail } from "@/modules/booking/hooks/useBookings";
 import { getApiErrorMessage } from "@/shared/api/http";
 import { toast } from "@/shared/lib/toast";
 
@@ -59,11 +59,9 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const sendMailMutation = useSendBookingMail();
   const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
   const [searchValue, setSearchValue] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
-
-  useEffect(() => {
-    if (open) setIsBottomSectionEditable(false);
-  }, [open, mode, value?.id]);
+  const doSearch = useBookings({ search: appliedSearch || undefined, page: 1, limit: 50, sortBy: "createdAt", sortDir: "desc" });
 
   function findMasterPortId(name: string) {
     const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -128,7 +126,10 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   return (
     <ResourceDialog<SeaBooking, SeaBookingPayload, never>
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen) setIsBottomSectionEditable(false);
+        onOpenChange(nextOpen);
+      }}
       mode={mode}
       value={value ?? null}
       onSuccess={onSuccess}
@@ -151,7 +152,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 Search DO
               </Button>
             </div>
-            <Button type="submit" disabled={state.isSubmitting}>
+            <Button type="submit" disabled={state.isSubmitting} className="bg-green-600 text-white hover:bg-green-700">
               Save
             </Button>
           </div>
@@ -175,19 +176,11 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
           )}
           {activeTab === "search" ? (
             <div className="space-y-4 rounded-lg border border-border bg-background p-4">
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-                <Field label="From Date"><Input type="date" /></Field>
-                <Field label="To Date"><Input type="date" /></Field>
-                <Field label="Searching Criteria"><Input placeholder="Select criteria" /></Field>
-                <Field label="Condition"><Input placeholder="Select condition" /></Field>
-                <Field label="Value"><Input value={searchValue} onChange={(e) => setSearchValue(e.target.value)} /></Field>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
+                <Field label="Search DO / Booking No."><Input value={searchValue} placeholder="Enter DO No. or Booking No." onChange={(e) => setSearchValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") setAppliedSearch(searchValue.trim()); }} /></Field>
+                <div className="flex items-end"><Button type="button" onClick={() => setAppliedSearch(searchValue.trim())}>Search</Button></div>
               </div>
               <div className="flex gap-2">
-                <Button type="button" onClick={() => setSearchValue((value) => value.trim())}>Apply Filter</Button>
-                <Button type="button" variant="secondary">Edit</Button>
-                <Button type="button" variant="secondary">Print</Button>
-                <Button type="button" variant="secondary">PDF</Button>
-                <Button type="button" variant="secondary">Excel</Button>
                 <Button
                   type="button"
                   variant="secondary"
@@ -205,13 +198,23 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                   {sendMailMutation.isPending ? "Sending..." : "Mail"}
                 </Button>
               </div>
-              <div className="min-h-[300px] rounded-md border border-border" />
+              <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border">
+                {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
+                  <table className="w-full min-w-[680px] text-left text-sm">
+                    <thead className="sticky top-0 bg-muted"><tr>{["Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr></thead>
+                    <tbody>{(doSearch.data?.items ?? []).map((booking) => <tr key={booking.id} className="border-t border-border">
+                      <td className="px-3 py-2">{booking.jobNo}</td><td className="px-3 py-2">{booking.jobDate?.split("T")[0]}</td>
+                      <td className="px-3 py-2">{booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", ") || "—"}</td>
+                      <td className="px-3 py-2">{booking.bookingPartyName || "—"}</td><td className="px-3 py-2">{booking.portOfLoadingName || "—"}</td><td className="px-3 py-2">{booking.portOfDestinationName || "—"}</td>
+                    </tr>)}
+                    {!doSearch.data?.items.length && <tr><td colSpan={6} className="px-3 py-8 text-center text-muted-foreground">No bookings found.</td></tr>}</tbody>
+                  </table>
+                )}
+              </div>
             </div>
           ) : <BookingDetailsSection
             form={state.form}
             bookingNo={state.bookingNo ?? value?.jobNo}
-            canEditBookingNo={mode === "create"}
-            onBookingNoChange={actions.updateBookingNo}
             employees={employees}
             customers={customers}
             ports={ports}
