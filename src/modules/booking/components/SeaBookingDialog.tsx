@@ -64,6 +64,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
   const [searchValue, setSearchValue] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
+  const [selectedMailBookingId, setSelectedMailBookingId] = useState<string | null>(null);
   const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
   const doSearch = useBookings({ search: appliedSearch || undefined, page: 1, limit: 50, sortBy: "createdAt", sortDir: "desc" });
 
@@ -212,18 +213,19 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
           {activeTab === "search" ? (
             <div className="space-y-4 rounded-lg border border-border bg-background p-4">
               <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
-                <Field label="Search DO / Booking No."><Input value={searchValue} placeholder="Enter DO No. or Booking No." onChange={(e) => setSearchValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") setAppliedSearch(searchValue.trim()); }} /></Field>
-                <div className="flex items-end"><Button type="button" onClick={() => setAppliedSearch(searchValue.trim())}>Search</Button></div>
+                <Field label="Search DO / Booking No."><Input value={searchValue} placeholder="Enter DO No. or Booking No." onChange={(e) => setSearchValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { setSelectedMailBookingId(null); setAppliedSearch(searchValue.trim()); } }} /></Field>
+                <div className="flex items-end"><Button type="button" onClick={() => { setSelectedMailBookingId(null); setAppliedSearch(searchValue.trim()); }}>Search</Button></div>
               </div>
               <div className="flex gap-2">
                 <Button
                   type="button"
                   variant="secondary"
-                  disabled={!value?.id || sendMailMutation.isPending}
+                  disabled={!(selectedMailBookingId || value?.id) || sendMailMutation.isPending}
                   onClick={async () => {
-                    if (!value?.id) return;
+                    const bookingId = selectedMailBookingId || value?.id;
+                    if (!bookingId) return;
                     try {
-                      const result = await sendMailMutation.mutateAsync(value.id);
+                      const result = await sendMailMutation.mutateAsync(bookingId);
                       toast.success(`Email sent to ${result.recipientCount} saved address${result.recipientCount === 1 ? "" : "es"}`);
                     } catch (error) {
                       toast.error(getApiErrorMessage(error));
@@ -232,12 +234,13 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 >
                   {sendMailMutation.isPending ? "Sending..." : "Mail"}
                 </Button>
+                {!selectedMailBookingId && !value?.id && <span className="self-center text-xs text-muted-foreground">Select a booking row first.</span>}
               </div>
               <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border">
                 {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
                   <table className="w-full min-w-[680px] text-left text-sm">
                     <thead className="sticky top-0 bg-muted"><tr>{["Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr></thead>
-                    <tbody>{(doSearch.data?.items ?? []).map((booking) => <tr key={booking.id} className="border-t border-border">
+                    <tbody>{(doSearch.data?.items ?? []).map((booking) => <tr key={booking.id} tabIndex={0} onClick={() => setSelectedMailBookingId(booking.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedMailBookingId(booking.id); } }} aria-selected={selectedMailBookingId === booking.id} className={`cursor-pointer border-t border-border ${selectedMailBookingId === booking.id ? "bg-accent" : "hover:bg-muted/50"}`}>
                       <td className="px-3 py-2">{booking.jobNo}</td><td className="px-3 py-2">{booking.jobDate?.split("T")[0]}</td>
                       <td className="px-3 py-2">{booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", ") || "—"}</td>
                       <td className="px-3 py-2">{booking.bookingPartyName || "—"}</td><td className="px-3 py-2">{booking.portOfLoadingName || "—"}</td><td className="px-3 py-2">{booking.portOfDestinationName || "—"}</td>
