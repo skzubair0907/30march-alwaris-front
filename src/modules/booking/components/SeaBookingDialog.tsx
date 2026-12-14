@@ -169,7 +169,12 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 Search DO
               </Button>
             </div>
-            <Button type="submit" disabled={state.isSubmitting} className="bg-green-600 text-white hover:bg-green-700">
+            <Button
+              type="button"
+              onClick={() => { void actions.onSubmit().catch(() => undefined); }}
+              disabled={state.isSubmitting || state.bookingRows.length === 0}
+              className="bg-green-600 text-white hover:bg-green-700"
+            >
               Save
             </Button>
           </div>
