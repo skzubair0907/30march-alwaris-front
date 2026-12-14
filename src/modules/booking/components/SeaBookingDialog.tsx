@@ -33,6 +33,8 @@ interface SeaBookingDialogProps {
   employees: Employee[];
   customers: Customer[];
   ports: Port[];
+  portsLoading: boolean;
+  portsError: boolean;
   terms: Terms[];
   lineOfBix: LineOfBix[];
   vessels: Vessel[];
@@ -50,6 +52,8 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
     employees,
     customers,
     ports,
+    portsLoading,
+    portsError,
     lineOfBix,
     vessels,
     vendorAgents,
@@ -65,11 +69,24 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
 
   function findMasterPortId(name: string) {
     const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return ports.find(
+    const exactMatch = ports.find(
       (port) =>
         port.portName.toLowerCase().replace(/[^a-z0-9]/g, "") ===
         normalizedName,
-    )?.id ?? "";
+    );
+    if (exactMatch) return exactMatch.id;
+
+    // Some port masters store "Abu Dhabi" while the reference form labels it
+    // "Abu Dhabi Port". Match that suffix only when it identifies one record.
+    const baseName = normalizedName.replace(/port$/, "");
+    const aliases = ports.filter(
+      (port) =>
+        port.portName
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "")
+          .replace(/port$/, "") === baseName,
+    );
+    return aliases.length === 1 ? aliases[0].id : "";
   }
 
   function renderDateField(
@@ -160,17 +177,30 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             <div>
               <Button
                 type="button"
-                disabled={state.isGeneratingBookingNo}
+                disabled={state.isGeneratingBookingNo || portsLoading}
                 onClick={() => {
-                  void actions.startNewBooking({
-                    portOfLoading: findMasterPortId("SALALAH"),
-                    portOfDestination: findMasterPortId("ABU DHABI PORT"),
-                  });
+                  if (portsError) {
+                    toast.error("Could not load Port Master. Refresh and try again.");
+                    return;
+                  }
+                  const portOfLoading = findMasterPortId("SALALAH");
+                  const portOfDestination = findMasterPortId("ABU DHABI PORT");
+                  if (!portOfLoading || !portOfDestination) {
+                    toast.error(
+                      "Add SALALAH and ABU DHABI PORT to Port Master before creating a booking.",
+                    );
+                    return;
+                  }
+                  void actions.startNewBooking({ portOfLoading, portOfDestination });
                   setActiveTab("booking");
                 }}
                 className="rounded-sm bg-[#337ab7] px-6 text-white hover:bg-[#286090]"
               >
-                {state.isGeneratingBookingNo ? "GENERATING BOOKING NO..." : "ADD NEW BOOKING"}
+                {portsLoading
+                  ? "LOADING PORT MASTER..."
+                  : state.isGeneratingBookingNo
+                    ? "GENERATING BOOKING NO..."
+                    : "ADD NEW BOOKING"}
               </Button>
             </div>
           )}

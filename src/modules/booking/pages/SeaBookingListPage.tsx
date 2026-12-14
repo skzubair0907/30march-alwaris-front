@@ -21,6 +21,8 @@ export function SeaBookingListPage() {
     employees,
     customers,
     ports,
+    portsLoading,
+    portsError,
     terms,
     lineOfBix,
     vessels,
@@ -103,6 +105,8 @@ export function SeaBookingListPage() {
           employees={employees}
           customers={customers}
           ports={ports}
+          portsLoading={portsLoading}
+          portsError={portsError}
           terms={terms}
           lineOfBix={lineOfBix}
           vessels={vessels}

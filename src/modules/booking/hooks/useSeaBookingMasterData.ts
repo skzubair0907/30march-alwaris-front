@@ -9,11 +9,12 @@ import { useVendorAgents } from "@/modules/masters/vendor-agent/hooks";
 import { useVessels } from "@/modules/masters/vessel/hooks";
 
 export function useSeaBookingMasterData() {
+  const portsQuery = usePorts(SEA_BOOKING_MASTER_QUERIES.ports);
   const employees =
     useEmployees(SEA_BOOKING_MASTER_QUERIES.employees).data?.items ?? [];
   const customers =
     useCustomers(SEA_BOOKING_MASTER_QUERIES.customers).data?.items ?? [];
-  const ports = usePorts(SEA_BOOKING_MASTER_QUERIES.ports).data?.items ?? [];
+  const ports = portsQuery.data?.items ?? [];
   const terms = useTerms(SEA_BOOKING_MASTER_QUERIES.terms).data?.items ?? [];
   const lineOfBix =
     useLineOfBix(SEA_BOOKING_MASTER_QUERIES.lineOfBix).data?.items ?? [];
@@ -29,6 +30,8 @@ export function useSeaBookingMasterData() {
     employees,
     customers,
     ports,
+    portsLoading: portsQuery.isLoading,
+    portsError: portsQuery.isError,
     terms,
     lineOfBix,
     vessels,
