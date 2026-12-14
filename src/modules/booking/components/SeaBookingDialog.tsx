@@ -158,7 +158,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
       customDisableSubmit={state.isSubmitting || state.bookingRows.length === 0}
       submitLabelCreate="Create Booking Shipment"
       submitLabelEdit="Save Changes"
-      renderBody={() => (
+      renderBody={(submit) => (
         <div className="min-w-0 space-y-4 py-2">
           <div className="flex items-center justify-between border-b border-border pb-2">
             <div className="flex gap-1">
@@ -171,7 +171,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
             </div>
             <Button
               type="button"
-              onClick={() => { void actions.onSubmit().catch(() => undefined); }}
+              onClick={() => { void submit(); }}
               disabled={state.isSubmitting || state.bookingRows.length === 0}
               className="bg-green-600 text-white hover:bg-green-700"
             >

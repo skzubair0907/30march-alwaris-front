@@ -47,7 +47,7 @@ interface ResourceDialogProps<
     }) => Promise<unknown>;
   };
   dialogContentClassName?: string;
-  renderBody?: () => React.ReactNode;
+  renderBody?: (submit: () => Promise<void>) => React.ReactNode;
   customSubmit?: () => Promise<void>;
   customIsPending?: boolean;
   customDisableSubmit?: boolean;
@@ -205,7 +205,7 @@ export function ResourceDialog<
         ) : null}
 
         {renderBody ? (
-          renderBody()
+          renderBody(onSubmit)
         ) : (
           <div className="space-y-3 py-2">
             {(fields ?? []).map((field) => (
