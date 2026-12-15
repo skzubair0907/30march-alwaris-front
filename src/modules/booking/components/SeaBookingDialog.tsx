@@ -238,14 +238,53 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
               </div>
               <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border">
                 {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
-                  <table className="w-full min-w-[680px] text-left text-sm">
-                    <thead className="sticky top-0 bg-muted"><tr>{["Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr></thead>
-                    <tbody>{(doSearch.data?.items ?? []).map((booking) => <tr key={booking.id} tabIndex={0} onClick={() => setSelectedMailBookingId(booking.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedMailBookingId(booking.id); } }} aria-selected={selectedMailBookingId === booking.id} className={`cursor-pointer border-t border-border ${selectedMailBookingId === booking.id ? "bg-accent" : "hover:bg-muted/50"}`}>
-                      <td className="px-3 py-2">{booking.jobNo}</td><td className="px-3 py-2">{booking.jobDate?.split("T")[0]}</td>
-                      <td className="px-3 py-2">{booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", ") || "—"}</td>
-                      <td className="px-3 py-2">{booking.bookingPartyName || "—"}</td><td className="px-3 py-2">{booking.portOfLoadingName || "—"}</td><td className="px-3 py-2">{booking.portOfDestinationName || "—"}</td>
-                    </tr>)}
-                    {!doSearch.data?.items.length && <tr><td colSpan={6} className="px-3 py-8 text-center text-muted-foreground">No bookings found.</td></tr>}</tbody>
+                  <table className="w-full min-w-[740px] text-left text-sm">
+                    <thead className="sticky top-0 bg-muted">
+                      <tr>{["Select", "Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {(doSearch.data?.items ?? []).map((booking) => {
+                        const isSelected = selectedMailBookingId === booking.id;
+                        const selectBooking = () => setSelectedMailBookingId(booking.id);
+                        return (
+                          <tr
+                            key={booking.id}
+                            tabIndex={0}
+                            onClick={selectBooking}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                selectBooking();
+                              }
+                            }}
+                            aria-selected={isSelected}
+                            className={`cursor-pointer border-t border-border ${isSelected ? "bg-accent" : "hover:bg-muted/50"}`}
+                          >
+                            <td className="px-3 py-2">
+                              <button
+                                type="button"
+                                aria-label={`Select booking ${booking.jobNo}`}
+                                aria-pressed={isSelected}
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  selectBooking();
+                                }}
+                                className={`rounded border px-2 py-1 text-xs font-medium ${isSelected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted"}`}
+                              >
+                                {isSelected ? "Selected" : "Select"}
+                              </button>
+                            </td>
+                            <td className="px-3 py-2">{booking.jobNo}</td>
+                            <td className="px-3 py-2">{booking.jobDate?.split("T")[0]}</td>
+                            <td className="px-3 py-2">{booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", ") || "—"}</td>
+                            <td className="px-3 py-2">{booking.bookingPartyName || "—"}</td>
+                            <td className="px-3 py-2">{booking.portOfLoadingName || "—"}</td>
+                            <td className="px-3 py-2">{booking.portOfDestinationName || "—"}</td>
+                          </tr>
+                        );
+                      })}
+                      {!doSearch.data?.items.length && <tr><td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">No bookings found.</td></tr>}
+                    </tbody>
                   </table>
                 )}
               </div>
