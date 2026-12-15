@@ -62,11 +62,46 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const { state, actions } = useSeaBookingForm({ mode, value, onSuccess });
   const sendMailMutation = useSendBookingMail();
   const [activeTab, setActiveTab] = useState<"booking" | "search">("booking");
-  const [searchValue, setSearchValue] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [criteria, setCriteria] = useState("all");
+  const [condition, setCondition] = useState("contains");
+  const [filterValue, setFilterValue] = useState("");
+  const [appliedFilter, setAppliedFilter] = useState({ fromDate: "", toDate: "", criteria: "all", condition: "contains", value: "" });
   const [selectedMailBookingId, setSelectedMailBookingId] = useState<string | null>(null);
   const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
-  const doSearch = useBookings({ search: appliedSearch || undefined, page: 1, limit: 50, sortBy: "createdAt", sortDir: "desc" });
+  const doSearch = useBookings({ page: 1, limit: 50, sortBy: "createdAt", sortDir: "desc" });
+  const searchRows = (doSearch.data?.items ?? []).filter((booking) => {
+    const date = booking.jobDate?.slice(0, 10) ?? "";
+    if (appliedFilter.fromDate && date < appliedFilter.fromDate) return false;
+    if (appliedFilter.toDate && date > appliedFilter.toDate) return false;
+    if (!appliedFilter.value.trim()) return true;
+    const haystack: Record<string, string> = {
+      all: [booking.jobNo, booking.shipmentDetails?.map((row) => row.doNo).join(" "), booking.bookingPartyName, booking.portOfLoadingName, booking.portOfDestinationName].join(" "),
+      bookingNo: String(booking.jobNo ?? ""),
+      doNo: booking.shipmentDetails?.map((row) => row.doNo).join(" ") ?? "",
+      bookingParty: booking.bookingPartyName ?? "",
+      portOfLoading: booking.portOfLoadingName ?? "",
+      portOfDestination: booking.portOfDestinationName ?? "",
+    };
+    const actual = haystack[appliedFilter.criteria] ?? haystack.all;
+    const expected = appliedFilter.value.trim();
+    if (appliedFilter.condition === "equals") return actual.toLowerCase() === expected.toLowerCase();
+    return actual.toLowerCase().includes(expected.toLowerCase());
+  });
+
+  function exportSearchRows() {
+    const rows = searchRows.map((booking) => [booking.jobNo, booking.jobDate?.slice(0, 10), booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", "), booking.bookingPartyName, booking.portOfLoadingName, booking.portOfDestinationName]);
+    const csv = [["Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"], ...rows]
+      .map((row) => row.map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(","))
+      .join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "booking-search.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   function findMasterPortId(name: string) {
     const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -212,11 +247,17 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
           )}
           {activeTab === "search" ? (
             <div className="space-y-4 rounded-lg border border-border bg-background p-4">
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
-                <Field label="Search DO / Booking No."><Input value={searchValue} placeholder="Enter DO No. or Booking No." onChange={(e) => setSearchValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { setSelectedMailBookingId(null); setAppliedSearch(searchValue.trim()); } }} /></Field>
-                <div className="flex items-end"><Button type="button" onClick={() => { setSelectedMailBookingId(null); setAppliedSearch(searchValue.trim()); }}>Search</Button></div>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
+                <Field label="From Date"><Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} /></Field>
+                <Field label="To Date"><Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} /></Field>
+                <Field label="Searching Criteria"><select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={criteria} onChange={(e) => setCriteria(e.target.value)}><option value="all">All fields</option><option value="bookingNo">Booking No.</option><option value="doNo">DO No.</option><option value="bookingParty">Booking Party</option><option value="portOfLoading">Port of Loading</option><option value="portOfDestination">Port of Destination</option></select></Field>
+                <Field label="Condition"><select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={condition} onChange={(e) => setCondition(e.target.value)}><option value="contains">Contains</option><option value="equals">Equals</option></select></Field>
+                <Field label="Value"><Input value={filterValue} placeholder="Filter value" onChange={(e) => setFilterValue(e.target.value)} /></Field>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" onClick={() => { setSelectedMailBookingId(null); setAppliedFilter({ fromDate, toDate, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
+                <Button type="button" variant="secondary" onClick={() => window.print()}>Print / PDF</Button>
+                <Button type="button" variant="secondary" onClick={exportSearchRows}>Excel (CSV)</Button>
                 <Button
                   type="button"
                   variant="secondary"
@@ -236,14 +277,15 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 </Button>
                 {!selectedMailBookingId && !value?.id && <span className="self-center text-xs text-muted-foreground">Select a booking row first.</span>}
               </div>
-              <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border">
+              <p className="text-xs text-muted-foreground">Filters apply to the latest 50 bookings currently loaded.</p>
+              <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border print:max-h-none print:overflow-visible">
                 {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
                   <table className="w-full min-w-[740px] text-left text-sm">
                     <thead className="sticky top-0 bg-muted">
                       <tr>{["Select", "Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr>
                     </thead>
                     <tbody>
-                      {(doSearch.data?.items ?? []).map((booking) => {
+                      {searchRows.map((booking) => {
                         const isSelected = selectedMailBookingId === booking.id;
                         const selectBooking = () => setSelectedMailBookingId(booking.id);
                         return (
@@ -283,7 +325,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                           </tr>
                         );
                       })}
-                      {!doSearch.data?.items.length && <tr><td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">No bookings found.</td></tr>}
+                      {!searchRows.length && <tr><td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">No bookings found.</td></tr>}
                     </tbody>
                   </table>
                 )}
