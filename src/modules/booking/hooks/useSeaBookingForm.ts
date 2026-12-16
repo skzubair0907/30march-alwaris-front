@@ -853,10 +853,7 @@ export function useSeaBookingForm({
         });
         toast.success("Sea booking updated successfully");
       } else {
-        const created = await createBookingMutation.mutateAsync({
-          ...bookingPayload,
-          ...(bookingNo != null ? { reservedJobNo: bookingNo } : {}),
-        });
+        const created = await createBookingMutation.mutateAsync(bookingPayload);
         const emailDelivery = (created as SeaBooking).emailDelivery;
         if (emailDelivery?.status === "sent") {
           toast.success("Sea booking created and email sent successfully");
