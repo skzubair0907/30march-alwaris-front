@@ -15,6 +15,10 @@ const bookingApi = createResourceApi<
 
 export const listBookings = async (query: SeaBookingListQuery) =>
   bookingApi.list(query) satisfies Promise<SeaBookingListResult>;
+export async function getBooking(id: string) {
+  const res = await http.get<{ data: SeaBooking }>(`/bookings/${id}`);
+  return res.data.data;
+}
 export const createBooking = (payload: SeaBookingPayload) =>
   bookingApi.create(payload);
 export const updateBooking = (

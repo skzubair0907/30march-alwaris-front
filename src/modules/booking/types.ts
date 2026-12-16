@@ -206,6 +206,11 @@ export type SeaBooking = {
 
 export type SeaBookingListQuery = {
   search?: string;
+  fromDate?: string;
+  toDate?: string;
+  criteria?: "all" | "bookingNo" | "doNo" | "bookingParty" | "portOfLoading" | "portOfDestination";
+  condition?: "contains" | "equals";
+  value?: string;
   page?: number;
   limit?: number;
   sortBy?: "createdAt" | "jobNo" | "jobDate";
