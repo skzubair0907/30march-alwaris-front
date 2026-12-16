@@ -280,7 +280,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
               <p className="text-xs text-muted-foreground">Filters apply to the latest 50 bookings currently loaded.</p>
               <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border print:max-h-none print:overflow-visible">
                 {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
-                  <table className="w-full min-w-[740px] text-left text-sm">
+                  <table className="w-full min-w-[740px] border-collapse text-left text-sm [&_th]:border-b [&_th]:border-r [&_th]:border-border [&_td]:border-b [&_td]:border-r [&_td]:border-border [&_tr>th:last-child]:border-r-0 [&_tr>td:last-child]:border-r-0">
                     <thead className="sticky top-0 bg-muted">
                       <tr>{["Select", "Booking No.", "Booking Date", "DO No.", "Booking Party", "Port of Loading", "Port of Destination"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr>
                     </thead>
