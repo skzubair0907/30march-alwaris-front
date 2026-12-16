@@ -248,7 +248,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 <Field label="Value"><Input value={filterValue} placeholder="Filter value" onChange={(e) => setFilterValue(e.target.value)} /></Field>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Button type="button" onClick={() => { setSelectedMailBookingId(null); setSearchPage(1); setAppliedFilter({ fromDate, toDate, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
+                <Button type="button" onClick={() => { setSelectedMailBookingId(null); setSearchPage(1); setAppliedFilter({ fromDate: fromDate || undefined, toDate: toDate || undefined, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
                 <Button type="button" variant="secondary" onClick={() => window.print()}>Print / PDF</Button>
                 <Button type="button" variant="secondary" onClick={exportSearchRows}>Excel (CSV)</Button>
                 <Button
