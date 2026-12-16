@@ -69,8 +69,9 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const [filterValue, setFilterValue] = useState("");
   const [appliedFilter, setAppliedFilter] = useState({ fromDate: "", toDate: "", criteria: "all", condition: "contains", value: "" });
   const [selectedMailBookingId, setSelectedMailBookingId] = useState<string | null>(null);
+  const [searchPage, setSearchPage] = useState(1);
   const [isBottomSectionEditable, setIsBottomSectionEditable] = useState(false);
-  const doSearch = useBookings({ page: 1, limit: 50, sortBy: "createdAt", sortDir: "desc" });
+  const doSearch = useBookings({ page: searchPage, limit: 50, sortBy: "createdAt", sortDir: "desc" });
   const searchRows = (doSearch.data?.items ?? []).filter((booking) => {
     const date = booking.jobDate?.slice(0, 10) ?? "";
     if (appliedFilter.fromDate && date < appliedFilter.fromDate) return false;
@@ -89,6 +90,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
     if (appliedFilter.condition === "equals") return actual.toLowerCase() === expected.toLowerCase();
     return actual.toLowerCase().includes(expected.toLowerCase());
   });
+  const selectedBooking = searchRows.find((booking) => booking.id === selectedMailBookingId);
 
   function exportSearchRows() {
     const rows = searchRows.map((booking) => [booking.jobNo, booking.jobDate?.slice(0, 10), booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", "), booking.bookingPartyName, booking.portOfLoadingName, booking.portOfDestinationName]);
@@ -255,7 +257,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 <Field label="Value"><Input value={filterValue} placeholder="Filter value" onChange={(e) => setFilterValue(e.target.value)} /></Field>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Button type="button" onClick={() => { setSelectedMailBookingId(null); setAppliedFilter({ fromDate, toDate, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
+                <Button type="button" onClick={() => { setSelectedMailBookingId(null); setSearchPage(1); setAppliedFilter({ fromDate, toDate, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
                 <Button type="button" variant="secondary" onClick={() => window.print()}>Print / PDF</Button>
                 <Button type="button" variant="secondary" onClick={exportSearchRows}>Excel (CSV)</Button>
                 <Button
@@ -277,7 +279,7 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 </Button>
                 {!selectedMailBookingId && !value?.id && <span className="self-center text-xs text-muted-foreground">Select a booking row first.</span>}
               </div>
-              <p className="text-xs text-muted-foreground">Filters apply to the latest 50 bookings currently loaded.</p>
+              <p className="text-xs text-muted-foreground">Showing {doSearch.data?.items.length ?? 0} bookings from page {doSearch.data?.meta.page ?? searchPage} of {doSearch.data?.meta.totalPages ?? 1} ({doSearch.data?.meta.total ?? 0} total). Date and text filters apply to this page.</p>
               <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border print:max-h-none print:overflow-visible">
                 {doSearch.isLoading ? <p className="p-4 text-sm text-muted-foreground">Searching bookings…</p> : doSearch.isError ? <p className="p-4 text-sm text-destructive">Could not load bookings.</p> : (
                   <table className="w-full min-w-[740px] border-collapse text-left text-sm [&_th]:border-b [&_th]:border-r [&_th]:border-border [&_td]:border-b [&_td]:border-r [&_td]:border-border [&_tr>th:last-child]:border-r-0 [&_tr>td:last-child]:border-r-0">
@@ -330,6 +332,19 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                   </table>
                 )}
               </div>
+              {doSearch.data && doSearch.data.meta.totalPages > 1 && <div className="flex items-center justify-end gap-3 text-sm">
+                <Button type="button" variant="secondary" disabled={!doSearch.data.meta.hasPrevPage || doSearch.isFetching} onClick={() => setSearchPage((page) => Math.max(1, page - 1))}>Previous</Button>
+                <span>Page {doSearch.data.meta.page} of {doSearch.data.meta.totalPages}</span>
+                <Button type="button" variant="secondary" disabled={!doSearch.data.meta.hasNextPage || doSearch.isFetching} onClick={() => setSearchPage((page) => page + 1)}>Next</Button>
+              </div>}
+              {selectedBooking && <section className="space-y-3 rounded-md border border-border p-3" aria-label="Selected booking information">
+                <h3 className="font-semibold">Booking {selectedBooking.jobNo} details</h3>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
+                  {[["Booking Date", selectedBooking.jobDate?.slice(0, 10)], ["Booking Party", selectedBooking.bookingPartyName], ["Shipper", selectedBooking.shipper], ["Consignee", selectedBooking.consignee], ["Attention", selectedBooking.attention], ["Port of Loading", selectedBooking.portOfLoadingName], ["Port of Destination", selectedBooking.portOfDestinationName], ["Status", selectedBooking.status], ["MBL", selectedBooking.mbl], ["Order Reference", selectedBooking.orderReference], ["Paymode", selectedBooking.paymode], ["DO Validity", selectedBooking.doValidity?.slice(0, 10)]].map(([label, detail]) => <div key={label}><span className="text-muted-foreground">{label}: </span>{detail || "—"}</div>)}
+                </div>
+                <h4 className="font-medium">Shipment details ({selectedBooking.shipmentDetails?.length ?? 0})</h4>
+                {(selectedBooking.shipmentDetails?.length ?? 0) > 0 ? <div className="overflow-x-auto rounded border border-border"><table className="w-full min-w-[900px] text-left text-xs"><thead className="bg-muted"><tr>{["DO No.", "Reference", "Quantity", "Size / Type", "Commodity", "Vessel / Voyage", "ETD", "ETA", "Carrier", "Remarks"].map((label) => <th key={label} className="border-b border-r border-border px-2 py-2">{label}</th>)}</tr></thead><tbody>{selectedBooking.shipmentDetails?.map((row, index) => <tr key={`${row.doNo}-${index}`} className="border-b border-border">{[row.doNo, row.generatedReference, row.qty, `${row.size} / ${row.type}`, row.commodityDescription || row.commodity, [row.vesselName || row.vessel, row.voyage].filter(Boolean).join(" / "), row.etd?.slice(0, 10), row.eta?.slice(0, 10), row.carrierName || row.carrier, row.remarks].map((cell, cellIndex) => <td key={cellIndex} className="border-r border-border px-2 py-2">{cell || "—"}</td>)}</tr>)}</tbody></table></div> : <p className="text-sm text-muted-foreground">No shipment rows recorded.</p>}
+              </section>}
             </div>
           ) : <BookingDetailsSection
             form={state.form}
