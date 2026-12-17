@@ -349,10 +349,6 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 <h3 className="font-semibold">Booking {selectedBooking.jobNo} details</h3>
                 {selectedBookingQuery.isFetching && <p className="text-xs text-muted-foreground">Loading complete saved details…</p>}
                 {selectedBookingQuery.isError && <p className="text-xs text-destructive">Could not load the complete booking record. Showing the available summary.</p>}
-                <details className="rounded border border-border p-3">
-                  <summary className="cursor-pointer font-medium">Complete saved booking and shipment information</summary>
-                  <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded bg-muted p-3 text-xs">{JSON.stringify(selectedBooking, null, 2)}</pre>
-                </details>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-4">
                   {[["Booking Date", selectedBooking.jobDate?.slice(0, 10)], ["Booking Party", selectedBooking.bookingPartyName], ["Shipper", selectedBooking.shipper], ["Consignee", selectedBooking.consignee], ["Attention", selectedBooking.attention], ["Port of Loading", selectedBooking.portOfLoadingName], ["Port of Destination", selectedBooking.portOfDestinationName], ["Status", selectedBooking.status], ["MBL", selectedBooking.mbl], ["Order Reference", selectedBooking.orderReference], ["Paymode", selectedBooking.paymode], ["DO Validity", selectedBooking.doValidity?.slice(0, 10)]].map(([label, detail]) => <div key={label}><span className="text-muted-foreground">{label}: </span>{detail || "—"}</div>)}
                 </div>
