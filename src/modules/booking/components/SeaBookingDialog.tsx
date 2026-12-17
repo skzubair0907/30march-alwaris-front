@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ResourceDialog } from "@/modules/common/shared-crud/ResourceDialog";
@@ -20,6 +21,7 @@ import type { VendorAgent } from "@/modules/masters/vendor-agent/types";
 import { BookingDetailsSection } from "@/modules/booking/components/dialog/BookingDetailsSection";
 import { Field } from "@/modules/booking/components/dialog/Field";
 import { ShipmentSection } from "@/modules/booking/components/dialog/ShipmentSection";
+import { BookingPrintDocument } from "@/modules/booking/components/BookingPrintDocument";
 import { useSeaBookingForm } from "@/modules/booking/hooks/useSeaBookingForm";
 import { useBooking, useBookings, useSendBookingMail } from "@/modules/booking/hooks/useBookings";
 import { getApiErrorMessage } from "@/shared/api/http";
@@ -82,6 +84,12 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
   const searchRows = doSearch.data?.items ?? [];
   const selectedBookingQuery = useBooking(selectedMailBookingId);
   const selectedBooking = selectedBookingQuery.data ?? searchRows.find((booking) => booking.id === selectedMailBookingId);
+  const canPrintSelectedBooking = Boolean(
+    selectedMailBookingId &&
+      selectedBookingQuery.data &&
+      !selectedBookingQuery.isFetching &&
+      !selectedBookingQuery.isError,
+  );
 
   function exportSearchRows() {
     const rows = searchRows.map((booking) => [booking.jobNo, booking.jobDate?.slice(0, 10), booking.shipmentDetails?.map((row) => row.doNo).filter(Boolean).join(", "), booking.bookingPartyName, booking.portOfLoadingName, booking.portOfDestinationName]);
@@ -249,7 +257,14 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Button type="button" onClick={() => { setSelectedMailBookingId(null); setSearchPage(1); setAppliedFilter({ fromDate: fromDate || undefined, toDate: toDate || undefined, criteria, condition, value: filterValue }); }}>Apply Filter</Button>
-                <Button type="button" variant="secondary" onClick={() => window.print()}>Print / PDF</Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={!canPrintSelectedBooking}
+                  onClick={() => window.print()}
+                >
+                  Print Selected PDF
+                </Button>
                 <Button type="button" variant="secondary" onClick={exportSearchRows}>Excel (CSV)</Button>
                 <Button
                   type="button"
@@ -268,7 +283,9 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 >
                   {sendMailMutation.isPending ? "Sending..." : "Mail"}
                 </Button>
-                {!selectedMailBookingId && !value?.id && <span className="self-center text-xs text-muted-foreground">Select a booking row first.</span>}
+                {!selectedMailBookingId && <span className="self-center text-xs text-muted-foreground">Select a booking row first.</span>}
+                {selectedMailBookingId && selectedBookingQuery.isFetching && <span className="self-center text-xs text-muted-foreground">Loading booking details for PDF…</span>}
+                {selectedMailBookingId && selectedBookingQuery.isError && <span className="self-center text-xs text-destructive">Could not load the selected booking for printing.</span>}
               </div>
               <p className="text-xs text-muted-foreground">Showing {searchRows.length} bookings on page {doSearch.data?.meta.page ?? searchPage} of {doSearch.data?.meta.totalPages ?? 1} ({doSearch.data?.meta.total ?? 0} matching).</p>
               <div className="max-h-[48vh] min-h-[180px] overflow-auto rounded-md border border-border print:max-h-none print:overflow-visible">
@@ -342,6 +359,11 @@ export function SeaBookingDialog(props: SeaBookingDialogProps) {
                 <h4 className="font-medium">Shipment details ({selectedBooking.shipmentDetails?.length ?? 0})</h4>
                 {(selectedBooking.shipmentDetails?.length ?? 0) > 0 ? <div className="overflow-x-auto rounded border border-border"><table className="w-full min-w-[900px] text-left text-xs"><thead className="bg-muted"><tr>{["DO No.", "Reference", "Quantity", "Size / Type", "Commodity", "Vessel / Voyage", "ETD", "ETA", "Carrier", "Remarks"].map((label) => <th key={label} className="border-b border-r border-border px-2 py-2">{label}</th>)}</tr></thead><tbody>{selectedBooking.shipmentDetails?.map((row, index) => <tr key={`${row.doNo}-${index}`} className="border-b border-border">{[row.doNo, row.generatedReference, row.qty, `${row.size} / ${row.type}`, row.commodityDescription || row.commodity, [row.vesselName || row.vessel, row.voyage].filter(Boolean).join(" / "), row.etd?.slice(0, 10), row.eta?.slice(0, 10), row.carrierName || row.carrier, row.remarks].map((cell, cellIndex) => <td key={cellIndex} className="border-r border-border px-2 py-2">{cell || "—"}</td>)}</tr>)}</tbody></table></div> : <p className="text-sm text-muted-foreground">No shipment rows recorded.</p>}
               </section>}
+              {canPrintSelectedBooking && selectedBookingQuery.data &&
+                createPortal(
+                  <BookingPrintDocument booking={selectedBookingQuery.data} />,
+                  document.body,
+                )}
             </div>
           ) : <BookingDetailsSection
             form={state.form}

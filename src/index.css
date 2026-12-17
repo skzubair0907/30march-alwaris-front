@@ -131,6 +131,150 @@ body {
   }
 }
 
+.booking-print-document {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .booking-print-document,
+  .booking-print-document * {
+    visibility: visible !important;
+  }
+
+  .booking-print-document {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    font: 9pt/1.35 Arial, sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .booking-print-header {
+    margin-bottom: 8mm;
+    padding-bottom: 4mm;
+    border-bottom: 2px solid #182d49;
+    text-align: center;
+  }
+
+  .booking-print-company {
+    margin: 0 0 2mm;
+    color: #182d49;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .booking-print-header h1 {
+    margin: 0 0 2mm;
+    font-size: 16pt;
+  }
+
+  .booking-print-header p:last-child {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .booking-print-section {
+    margin: 0 0 7mm;
+  }
+
+  .booking-print-section h2 {
+    margin: 0 0 3mm;
+    padding: 2mm 3mm;
+    color: #111;
+    background: #e9edf2 !important;
+    border: 1px solid #8d99a8;
+    font-size: 11pt;
+    break-after: avoid;
+  }
+
+  .booking-print-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6mm;
+    margin: 0;
+  }
+
+  .booking-print-field {
+    display: grid;
+    grid-template-columns: 34mm minmax(0, 1fr);
+    gap: 2mm;
+    padding: 1.5mm 1mm;
+    border-bottom: 1px solid #d3d8df;
+    break-inside: avoid;
+  }
+
+  .booking-print-field dt {
+    color: #38485d;
+    font-weight: 700;
+  }
+
+  .booking-print-field dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-print-shipment {
+    margin-bottom: 5mm;
+  }
+
+  .booking-print-shipment h3 {
+    margin: 3mm 0 1mm;
+    font-size: 10pt;
+    break-after: avoid;
+  }
+
+  .booking-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  .booking-print-table th,
+  .booking-print-table td {
+    padding: 1.5mm;
+    border: 1px solid #9aa3ae;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-print-table th {
+    background: #e9edf2 !important;
+    font-weight: 700;
+  }
+
+  .booking-print-table tr {
+    break-inside: avoid;
+  }
+}
+
 @layer base {
   .theme {
     --font-heading: var(--font-sans);
